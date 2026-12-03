@@ -286,7 +286,7 @@
           "architecture": "Monolito por capas. El frontend estático se publica en GitHub Pages y consume una API REST en FastAPI desplegada en Render, organizada en routers → services → repositories. Hay tests de arquitectura que hacen fallar el CI si una capa se salta a otra.",
           "diagramAlt": "Diagrama: la SPA en GitHub Pages llama por HTTPS a la API en Render, que pasa por routers, services y repositories hasta PostgreSQL; la API envía correos con Brevo y la SPA usa OpenStreetMap para direcciones.",
           "story": {
-            "title": "Mini-historia: la carrera por el último cupo",
+            "title": "Minihistoria: la carrera por el último cupo",
             "text": "Si dos personas compraban al mismo tiempo el último cupo de un árbol, ambas compras podían aprobarse: el código revisaba la disponibilidad y después reservaba, y entre esos dos pasos cabía la otra compra. Lo resolví moviendo la garantía a la base de datos: la reserva es un UPDATE condicional atómico, respaldado por un índice único y una restricción CHECK. Así, de dos compras simultáneas del último cupo, solo una se aprueba. Hay tests que lo verifican."
           },
           "decisions": [
@@ -433,7 +433,7 @@
         "type": "Proyecto personal",
         "period": "oct. 2026 – actualidad",
         "summary": "Plataforma web para gestionar casos clínicos y ver imágenes médicas DICOM en el navegador, pensada para estudiantes de ciencias de la salud. Supabase con Row Level Security y 81 tests.",
-        "imageAlt": "Visor de PACS Web mostrando un corte de TAC de tórax con la lista de casos clínicos a la izquierda",
+        "imageAlt": "Visor de PACS Web con un corte de TAC de tórax con la lista de casos clínicos a la izquierda",
         "gallery": ["Formulario para subir un caso nuevo, con validación del archivo DICOM"],
         "demoNote": "",
         "case": {
