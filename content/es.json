@@ -166,5 +166,321 @@
     "sending": "Enviando…",
     "success": "¡Gracias! Tu mensaje llegó. Te responderé por correo.",
     "error": "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme directamente al correo."
+  },
+  "projects": {
+    "ui": {
+      "intro": "Tres proyectos completos, con pruebas automatizadas, CI y seguridad desde el diseño. Cada uno tiene su caso de estudio.",
+      "filterLabel": "Filtrar por tecnología",
+      "all": "Todos",
+      "filters": {
+        "python": "Python",
+        "javascript": "JavaScript",
+        "seguridad": "Seguridad",
+        "ia": "IA",
+        "infraestructura": "Infraestructura"
+      },
+      "empty": "No hay proyectos con ese filtro.",
+      "caseStudy": "Ver caso de estudio",
+      "demo": "Ver demo",
+      "code": "Ver código",
+      "otherTitle": "Otros proyectos",
+      "featured": "Destacado",
+      "back": "Volver a proyectos",
+      "newTab": "(se abre en una pestaña nueva)",
+      "sections": {
+        "problem": "El problema",
+        "solution": "La solución",
+        "role": "Mi rol",
+        "architecture": "Arquitectura",
+        "decisions": "Decisiones técnicas",
+        "security": "Seguridad",
+        "testing": "Pruebas y CI",
+        "results": "Resultados y métricas",
+        "learned": "Qué aprendí",
+        "next": "Próximos pasos",
+        "stack": "Stack",
+        "gallery": "Capturas"
+      },
+      "countLabel": "proyectos visibles"
+    },
+    "items": {
+      "agro-colab": {
+        "title": "Agro-Colab",
+        "tagline": "Plataforma de agricultura colaborativa",
+        "type": "Proyecto académico en equipo · Universidad Mayor",
+        "period": "sept. 2026 – actualidad",
+        "summary": "Conecta a consumidores con pequeños agricultores chilenos mediante la adopción de árboles frutales y canastas de cosecha, sin intermediarios. API REST en FastAPI, SPA en JavaScript y 290 tests en CI.",
+        "imageAlt": "Pantalla de inicio de Agro-Colab con el lema «Del huerto chileno directo a tu mesa» y el formulario de inicio de sesión",
+        "gallery": [
+          "Catálogo de árboles disponibles con precio y cupos libres",
+          "Panel del comprador con sus árboles adoptados",
+          "Estadísticas del agricultor: árboles publicados, suscriptores e ingresos"
+        ],
+        "demoNote": "El backend está en el plan gratuito de Render: la primera carga puede tardar alrededor de 1 minuto.",
+        "case": {
+          "problem": [
+            "El pequeño agricultor necesita capital antes de la temporada y termina vendiendo su cosecha a intermediarios que se quedan con buena parte del margen.",
+            "Lema del proyecto: «Financia la cosecha, asegura tu abastecimiento»."
+          ],
+          "solution": [
+            "Una plataforma web donde el consumidor paga por adelantado directamente al agricultor, de dos formas: adoptando un cupo de un árbol frutal o suscribiéndose a una canasta de cosecha."
+          ],
+          "features": [
+            "Comprador: catálogo con filtros y disponibilidad en vivo, carrito, pago simulado en el que el servidor fija el precio, panel de adopciones, autocompletado de direcciones con OpenStreetMap, verificación de correo y recuperación de contraseña.",
+            "Agricultor: estadísticas y gráficos, publicación de árboles desde un catálogo cerrado de 12 especies y gestión de suscriptores.",
+            "Administrador: búsqueda y gestión de cuentas."
+          ],
+          "role": [
+            "Equipo de 3 integrantes: Nicolás Reyes Orellana, Joaquín Alveal Santos y Matías González Paredes. Curso INGT1003 Arquitectura de Desarrollo (Móvil y Web).",
+            "Desarrollé la API REST (37 endpoints) y la SPA en JavaScript, la autenticación con tokens firmados y la autorización por recurso.",
+            "Fui además el Delegado de Protección de Datos (DPO) del equipo: llevé los requisitos de la Ley 21.719 al diseño.",
+            "Usé Claude Code como asistente, revisando y probando cada cambio; el uso de IA está declarado en el README del proyecto."
+          ],
+          "architecture": "Monolito por capas. El frontend estático se publica en GitHub Pages y consume una API REST en FastAPI desplegada en Render, organizada en routers → services → repositories. Hay tests de arquitectura que hacen fallar el CI si una capa se salta a otra.",
+          "diagramAlt": "Diagrama: la SPA en GitHub Pages llama por HTTPS a la API en Render, que pasa por routers, services y repositories hasta PostgreSQL; la API envía correos con Brevo y la SPA usa OpenStreetMap para direcciones.",
+          "story": {
+            "title": "Mini-historia: la carrera por el último cupo",
+            "text": "Si dos personas compraban al mismo tiempo el último cupo de un árbol, ambas compras podían aprobarse: el código revisaba la disponibilidad y después reservaba, y entre esos dos pasos cabía la otra compra. Lo resolví moviendo la garantía a la base de datos: la reserva es un UPDATE condicional atómico, respaldado por un índice único y una restricción CHECK. Así, de dos compras simultáneas del último cupo, solo una se aprueba. Hay tests que lo verifican."
+          },
+          "decisions": [
+            {
+              "title": "Capas con reglas verificadas",
+              "text": "Consultas solo en repositories, reglas de negocio solo en services y HTTP solo en routers. Un test lee el código y falla si se cruza una capa."
+            },
+            {
+              "title": "El servidor fija el precio",
+              "text": "El cliente nunca envía el monto: el pago simulado usa el precio guardado en la base de datos."
+            },
+            {
+              "title": "SQLite en local, PostgreSQL en producción",
+              "text": "Los tests corren contra las dos bases en CI, para que lo que funciona en local también funcione en Render."
+            }
+          ],
+          "security": [
+            "Tokens firmados con HMAC-SHA256, contraseñas con bcrypt y autorización por recurso.",
+            "Rate limiting persistente por IP y por cuenta.",
+            "CSP estricta sin JavaScript en línea.",
+            "Registro de eventos de seguridad con alertas (fuerza bruta, tokens falsificados, accesos a datos ajenos).",
+            "Ley 21.719 desde el diseño: modelo de consentimiento y tabla de retención de datos."
+          ],
+          "testing": [
+            "290 tests con pytest, ejecutados por GitHub Actions en cada push contra SQLite y PostgreSQL.",
+            "Tests de arquitectura, de contrato HTTP, de seguridad y de condiciones de carrera."
+          ],
+          "metrics": [
+            {
+              "value": "290",
+              "label": "tests en CI"
+            },
+            {
+              "value": "37",
+              "label": "endpoints REST"
+            },
+            {
+              "value": "190+",
+              "label": "commits"
+            },
+            {
+              "value": "3",
+              "label": "roles de usuario"
+            }
+          ],
+          "learned": [
+            "Que validar antes de escribir no basta cuando hay concurrencia: la garantía tiene que vivir en la base de datos.",
+            "A tratar la privacidad como un requisito de diseño y no como un trámite al final."
+          ],
+          "next": []
+        }
+      },
+      "segundo-cerebro": {
+        "title": "Segundo Cerebro",
+        "tagline": "Grafo 3D de ideas con IA",
+        "type": "Proyecto personal",
+        "period": "oct. – nov. 2026",
+        "summary": "Grafo de conocimiento 3D que ingiere videos, artículos y PDFs, los resume con Claude y los convierte en ideas de proyecto. Los nodos se conectan por similitud semántica, sin servidor propio.",
+        "imageAlt": "Grafo 3D de Segundo Cerebro en modo galaxias: ideas agrupadas por tema en nebulosas de colores",
+        "gallery": ["Vista normal del grafo: nodos conectados por similitud semántica"],
+        "demoNote": "",
+        "case": {
+          "problem": [
+            "Consumo muchos videos, artículos y documentos técnicos, pero lo aprendido queda disperso y rara vez se convierte en algo concreto."
+          ],
+          "solution": [
+            "Un grafo de conocimiento 3D: pego un link de YouTube, una página web o un PDF, Claude lo resume y propone 2 o 3 ideas de proyecto, y cada nodo se conecta con los demás por similitud semántica (embeddings), no por etiquetas manuales."
+          ],
+          "features": [
+            "Visor 3D interactivo (grafo de fuerzas con bloom y zoom) que funciona en escritorio y celular.",
+            "Modo galaxia que agrupa las ideas por tema, y lista lateral con búsqueda que ignora tildes.",
+            "Ingesta automática desde link o PDF, con barra de progreso en vivo.",
+            "Cada idea trae descripción, MVP y tecnologías, y puede convertirse en un plan de desarrollo por fases."
+          ],
+          "role": [
+            "Proyecto personal: diseñé y desarrollé todo, desde la ingesta y el procesamiento en Python hasta el visor 3D y la automatización.",
+            "Usé Claude Code como asistente de programación, revisando y probando cada cambio."
+          ],
+          "architecture": "Sitio 100 % estático en GitHub Pages, sin servidor propio. El repositorio funciona como base de datos (Markdown + YAML) y como cola de trabajos (pendientes/). Una GitHub Action procesa páginas web y PDFs; los videos de YouTube se procesan en un servicio systemd local, porque YouTube bloquea las transcripciones pedidas desde la nube. Un script de build calcula los embeddings y publica graph.json.",
+          "diagramAlt": "Diagrama: la web en GitHub Pages guarda trabajos en la carpeta pendientes del repositorio; una GitHub Action (web y PDF) y un servicio systemd local (videos) los procesan con Claude; los resúmenes pasan por embeddings y generan graph.json, que lee la web.",
+          "story": null,
+          "decisions": [
+            {
+              "title": "Embeddings en vez de etiquetas",
+              "text": "Dos ideas se conectan si significan algo parecido aunque no compartan palabras. Uso un modelo MiniLM multilingüe que corre en CPU."
+            },
+            {
+              "title": "Umbral de similitud calibrado",
+              "text": "Con textos cortos en español la mediana de similitud ronda 0,3, así que el umbral quedó en 0,45 en vez del típico 0,6."
+            },
+            {
+              "title": "Procesamiento híbrido nube/local",
+              "text": "Web y PDFs en GitHub Actions; videos en un servicio local. Si el computador está apagado, los videos esperan en la cola."
+            },
+            {
+              "title": "Cifrado híbrido para PDFs",
+              "text": "El repositorio es público, así que los PDFs se cifran en el navegador con RSA-OAEP + AES-256-GCM. Solo la Action, con la clave privada en GitHub Secrets, puede leerlos."
+            }
+          ],
+          "security": [
+            "Sin claves en el navegador: escribir en el repositorio exige un token personal.",
+            "74 dependencias de Python fijadas por hash e instaladas con --require-hashes.",
+            "Librerías JS dentro del repositorio, verificadas con SHA-256.",
+            "Hook pre-commit contra claves y bloqueo de force push a main.",
+            "Límites diarios de uso de la IA (20 fuentes por día)."
+          ],
+          "testing": [
+            "Una GitHub Action reconstruye el grafo automáticamente con cada cambio en las fuentes."
+          ],
+          "metrics": [
+            {
+              "value": "71",
+              "label": "commits"
+            },
+            {
+              "value": "74",
+              "label": "dependencias fijadas por hash"
+            },
+            {
+              "value": "0,45",
+              "label": "umbral de similitud"
+            },
+            {
+              "value": "0",
+              "label": "servidores propios"
+            }
+          ],
+          "learned": [
+            "Que un repositorio de Git puede hacer de base de datos y de cola de trabajos para un proyecto pequeño, sin pagar servidores.",
+            "A calibrar con datos reales en vez de copiar valores típicos, como el umbral de similitud."
+          ],
+          "next": [
+            "Fusión automática de ideas similares.",
+            "Control deslizante del umbral de similitud en la web.",
+            "Exportar un plan de desarrollo como issues de GitHub."
+          ]
+        }
+      },
+      "pacs-web": {
+        "title": "PACS Web",
+        "tagline": "Visor DICOM educativo",
+        "type": "Proyecto personal",
+        "period": "oct. 2026 – actualidad",
+        "summary": "Plataforma web para gestionar casos clínicos y ver imágenes médicas DICOM en el navegador, pensada para estudiantes de ciencias de la salud. Supabase con Row Level Security y 81 tests.",
+        "imageAlt": "Visor de PACS Web mostrando un corte de TAC de tórax con la lista de casos clínicos a la izquierda",
+        "gallery": [
+          "TAC de cerebro de muestra con el preset de ventana de hueso",
+          "Formulario para subir un caso nuevo, con validación del archivo DICOM"
+        ],
+        "demoNote": "",
+        "case": {
+          "problem": [
+            "Los estudiantes de ciencias de la salud necesitan practicar con imágenes médicas reales, pero los PACS de los hospitales no están a su alcance."
+          ],
+          "solution": [
+            "Una aplicación web que reproduce las funciones básicas de un PACS: una lista de casos clínicos por modalidad (RX, TC, RM) y patología, y un visor DICOM en el navegador."
+          ],
+          "features": [
+            "Navegación por las series de cortes con barra, rueda o teclado.",
+            "Ajuste de ventana/nivel con presets clínicos en unidades Hounsfield (cerebro, pulmón, mediastino, hueso).",
+            "Zoom, desplazamiento y overlay de metadatos DICOM en las cuatro esquinas.",
+            "Alta de casos para docentes, con validación del archivo antes de subirlo."
+          ],
+          "role": [
+            "Proyecto personal: diseñé la arquitectura, el modelo de datos y las políticas de seguridad, y desarrollé la aplicación y sus tests.",
+            "Usé Claude Code como asistente de programación, revisando y probando cada cambio."
+          ],
+          "architecture": "Programación orientada a objetos con inyección de dependencias: PatientModel, DicomViewerEngine, SupabaseRepository y AppUIController, entre otras clases, se crean en un solo punto (main.js). El backend es Supabase: PostgreSQL con Row Level Security, almacenamiento privado y autenticación.",
+          "diagramAlt": "Diagrama: main.js crea AppUIController, que usa PatientModel, DicomViewerEngine (Cornerstone.js) y SupabaseRepository; el repositorio se conecta a Supabase: PostgreSQL con RLS, Storage privado y Auth.",
+          "story": null,
+          "decisions": [
+            {
+              "title": "Seguridad en la base de datos, no en el cliente",
+              "text": "La clave pública de Supabase es visible en el código; lo que protege los datos son las políticas RLS de PostgreSQL."
+            },
+            {
+              "title": "Bucket privado con URLs firmadas",
+              "text": "Los archivos no tienen URL pública permanente: cada visualización genera URLs temporales."
+            },
+            {
+              "title": "Inyección de dependencias",
+              "text": "Cada clase se puede reemplazar por un doble de prueba, así los tests corren sin red ni navegador."
+            }
+          ],
+          "security": [
+            "Row Level Security: lectura pública y escritura solo para usuarios autenticados.",
+            "Validación del archivo antes de subirlo (firma DICM y cabecera), con detección de datos identificativos del paciente.",
+            "Contenido dinámico insertado como texto, nunca como HTML (sin XSS)."
+          ],
+          "testing": [
+            "81 tests con Vitest y jsdom, con ~89 % de cobertura de líneas, ejecutados en CI con GitHub Actions.",
+            "Cubren XSS, integridad de las subidas, condiciones de carrera del visor y detección de datos identificativos."
+          ],
+          "metrics": [
+            {
+              "value": "81",
+              "label": "tests en CI"
+            },
+            {
+              "value": "~89 %",
+              "label": "cobertura de líneas"
+            },
+            {
+              "value": "4",
+              "label": "presets en unidades Hounsfield"
+            },
+            {
+              "value": "6",
+              "label": "clases con una sola responsabilidad"
+            }
+          ],
+          "learned": [
+            "Que con inyección de dependencias el código se vuelve fácil de probar.",
+            "A manejar datos sensibles: anonimización, almacenamiento privado y permisos en la base de datos."
+          ],
+          "next": [
+            "Tests end-to-end con Playwright.",
+            "Migrar a Cornerstone3D y añadir reconstrucción multiplanar.",
+            "Herramientas de medición (distancia, ángulo y densidad media en unidades Hounsfield).",
+            "Modo quiz para que el estudiante proponga un diagnóstico."
+          ]
+        }
+      },
+      "nginx": {
+        "title": "Servidor web con Nginx",
+        "period": "sept. 2026",
+        "type": "Proyecto personal",
+        "summary": "Configuración y despliegue de un servidor local con Nginx para alojar aplicaciones web."
+      },
+      "linux-lab": {
+        "title": "Laboratorio de redes y seguridad en Linux",
+        "period": "mar. – may. 2026",
+        "type": "Universidad Mayor",
+        "summary": "Administración de un servidor Linux con configuración de red y medidas de seguridad."
+      },
+      "riego": {
+        "title": "Sistema de riego por goteo inteligente",
+        "period": "mar. – abr. 2024",
+        "type": "Proyecto académico",
+        "summary": "Desarrollo e implementación de un sistema de riego por goteo automatizado."
+      }
+    }
   }
 }

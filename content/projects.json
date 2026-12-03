@@ -1,0 +1,87 @@
+{
+  "filters": ["python", "javascript", "seguridad", "ia", "infraestructura"],
+  "featured": [
+    {
+      "id": "agro-colab",
+      "page": "proyectos/agro-colab.html",
+      "demo": "https://arrobaaas.github.io/agro-colab/",
+      "repo": "https://github.com/arrobaaas/agro-colab",
+      "image": "assets/img/proyectos/agro-colab-portada",
+      "imageSize": [1200, 750],
+      "gallery": [
+        { "src": "assets/img/proyectos/agro-colab-catalogo", "size": [1200, 750] },
+        { "src": "assets/img/proyectos/agro-colab-panel", "size": [1200, 750] },
+        { "src": "assets/img/proyectos/agro-colab-graficos", "size": [1200, 750] }
+      ],
+      "stack": [
+        "Python 3.12",
+        "FastAPI",
+        "Pydantic",
+        "SQLAlchemy 2",
+        "PostgreSQL",
+        "SQLite",
+        "bcrypt",
+        "JavaScript ES2020",
+        "Tailwind CSS",
+        "Brevo",
+        "GitHub Actions",
+        "Render"
+      ],
+      "filters": ["python", "javascript", "seguridad"]
+    },
+    {
+      "id": "segundo-cerebro",
+      "page": "proyectos/segundo-cerebro.html",
+      "demo": "https://arrobaaas.github.io/segundo-cerebro/web/",
+      "repo": "https://github.com/arrobaaas/segundo-cerebro",
+      "image": "assets/img/proyectos/segundo-cerebro-galaxias",
+      "imageSize": [1200, 675],
+      "gallery": [{ "src": "assets/img/proyectos/segundo-cerebro-grafo", "size": [1200, 675] }],
+      "stack": [
+        "JavaScript (ES modules)",
+        "3d-force-graph",
+        "Three.js",
+        "Web Crypto",
+        "Python 3.12",
+        "sentence-transformers",
+        "trafilatura",
+        "Pydantic",
+        "Anthropic SDK (Claude)",
+        "GitHub Actions",
+        "systemd"
+      ],
+      "filters": ["python", "javascript", "ia", "seguridad", "infraestructura"]
+    },
+    {
+      "id": "pacs-web",
+      "page": "proyectos/pacs-web.html",
+      "demo": "https://arrobaaas.github.io/Web_Dicom_Medical/",
+      "repo": "https://github.com/arrobaaas/Web_Dicom_Medical",
+      "image": "assets/img/proyectos/pacs-web-serie",
+      "imageSize": [1200, 678],
+      "gallery": [
+        { "src": "assets/img/proyectos/pacs-web-cerebro", "size": [1200, 678] },
+        { "src": "assets/img/proyectos/pacs-web-subida", "size": [1200, 678] }
+      ],
+      "stack": [
+        "JavaScript ES6+",
+        "Cornerstone.js",
+        "Supabase (PostgreSQL, Storage, Auth)",
+        "Row Level Security",
+        "Tailwind CSS",
+        "Vitest",
+        "GitHub Actions"
+      ],
+      "filters": ["javascript", "seguridad"]
+    }
+  ],
+  "secondary": [
+    { "id": "nginx", "stack": ["Linux", "Nginx"], "filters": ["infraestructura"] },
+    {
+      "id": "linux-lab",
+      "stack": ["Linux", "Redes", "Seguridad"],
+      "filters": ["infraestructura", "seguridad"]
+    },
+    { "id": "riego", "stack": [], "filters": [] }
+  ]
+}

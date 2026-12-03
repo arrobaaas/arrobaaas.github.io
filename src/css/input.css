@@ -148,3 +148,54 @@
 [data-theme='light'] [data-state='error'] {
   color: #b91c1c;
 }
+
+/* ---------- Diagramas de arquitectura (SVG inline en los casos de estudio) ----------
+   Usan las variables del tema, así cambian solos entre claro y oscuro. */
+.diagram {
+  width: 100%;
+  height: auto;
+  font-family: var(--font-mono);
+}
+
+.diagram text {
+  fill: var(--fg);
+}
+
+.diagram .sub {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.diagram .label {
+  fill: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.diagram .box {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+
+.diagram .box-accent {
+  stroke: var(--accent);
+}
+
+.diagram .group {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 6 4;
+}
+
+.diagram .edge {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  marker-end: url(#flecha);
+}
+
+.diagram .arrow {
+  fill: var(--accent);
+}

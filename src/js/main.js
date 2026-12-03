@@ -5,7 +5,9 @@
 import { initTheme } from './theme.js';
 import { initNav } from './nav.js';
 import { initHeroGraph } from './hero-graph.js';
-import { loadContent, renderAll } from './content.js';
+import { loadContent, loadProjects, renderAll } from './content.js';
+import { renderProjects } from './projects.js';
+import { renderCaseStudy } from './case-study.js';
 import { initCopyEmail, initContactForm } from './contact.js';
 import { initReveal } from './reveal.js';
 
@@ -30,7 +32,18 @@ document.querySelectorAll('[data-year]').forEach((el) => {
 
 // Contenido desde JSON. `data-base` en <html> indica la ruta a la raíz ("" o "../").
 const base = document.documentElement.dataset.base ?? '';
-loadContent(document.documentElement.lang || 'es', base)
-  .then((content) => renderAll(content))
+const lang = document.documentElement.lang || 'es';
+
+Promise.all([loadContent(lang, base), loadProjects(base)])
+  .then(([content, projects]) => {
+    safe('secciones', () => renderAll(content));
+
+    const projectsRoot = document.querySelector('[data-render="projects"]');
+    if (projectsRoot)
+      safe('proyectos', () => renderProjects(projectsRoot, projects, content.projects, base));
+
+    const caseRoot = document.querySelector('[data-case]');
+    if (caseRoot) safe('caso de estudio', () => renderCaseStudy(caseRoot, projects, content, base));
+  })
   .catch((error) => console.error('[portafolio] Error al cargar el contenido:', error))
   .finally(() => safe('animaciones', () => initReveal()));

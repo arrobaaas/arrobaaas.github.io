@@ -19,6 +19,13 @@ export async function loadContent(lang = 'es', base = '') {
   return response.json();
 }
 
+/** Descarga los datos neutros de los proyectos (enlaces, imágenes, stack, filtros). */
+export async function loadProjects(base = '') {
+  const response = await fetch(`${base}content/projects.json`);
+  if (!response.ok) throw new Error(`No se pudo cargar content/projects.json (${response.status})`);
+  return response.json();
+}
+
 /** Chip/badge reutilizable. */
 const chip = (text, extra = '') =>
   h(

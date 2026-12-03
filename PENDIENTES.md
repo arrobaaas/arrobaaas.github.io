@@ -24,3 +24,14 @@ Datos o decisiones que faltan. Cada uno tiene su `TODO` en el código cuando cor
 ## Configuración
 
 - [ ] `gh auth login` (necesario para crear el repo en GitHub y hacer push).
+
+## Revisar textos (Fase 4)
+
+- [ ] Leer las secciones **"Qué aprendí"** de los 3 casos de estudio (`content/es.json`): están redactadas a partir de lo que muestran los repos, pero son tu voz; cámbialas si no te representan.
+- [ ] Agro-Colab no tiene "Próximos pasos" en su README; si el equipo tiene planes, se agregan en `content/es.json`.
+- [ ] Segundo Cerebro: el período es "oct. – nov. 2026" (sacado del historial de commits).
+
+## Notas
+
+- El README de **Web_Dicom_Medical** ya está actualizado (tests, arquitectura, hoja de ruta). La Fase 9 será más corta de lo previsto.
+- Segundo Cerebro comparte origen (`arrobaaas.github.io`) con este portafolio: el portafolio no debe cargar **nunca** scripts de terceros (la CSP `script-src 'self'` lo garantiza).
