@@ -1,0 +1,65 @@
+# Despliegue a GitHub Pages: compila Tailwind, corre lint y tests, y publica
+# solo los archivos del sitio (sin node_modules, tests ni configuración).
+name: Desplegar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Permisos mínimos: leer el código y publicar en Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Un solo despliegue a la vez; no se cancela uno que ya esté publicando.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Lint y tests (no se publica si fallan)
+        run: |
+          npm run lint
+          npm test
+
+      - name: Compilar CSS (Tailwind, minificado)
+        run: npm run build
+
+      - name: Armar la carpeta del sitio
+        run: |
+          mkdir _site
+          cp -r index.html proyectos assets content _site/
+          mkdir -p _site/src && cp -r src/js _site/src/
+          # Archivos opcionales (se agregan en fases siguientes).
+          for f in 404.html robots.txt sitemap.xml; do [ -f "$f" ] && cp "$f" _site/ || true; done
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
