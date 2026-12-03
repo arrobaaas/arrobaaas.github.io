@@ -38,7 +38,8 @@ Datos o decisiones que faltan. Cada uno tiene su `TODO` en el código cuando cor
 
 ## SEO y difusión (Fase 6)
 
-- [ ] Medir con **Lighthouse** (queda automatizado en CI en la Fase 7).
+- [x] **Lighthouse CI** en cada push (Fase 7): 99–100 en rendimiento y 100 en accesibilidad, buenas prácticas y SEO en las 4 páginas.
+- [ ] Cuando subas el CV, quitar la excepción `CV_Nicolas_Reyes_Orellana.pdf` de `scripts/check-links.mjs` para que el chequeo de enlaces lo verifique.
 - [ ] Al publicar, revisar la vista previa en LinkedIn con https://www.linkedin.com/post-inspector/ (pegar `https://arrobaaas.github.io`).
 - [ ] Opcional: registrar el sitio en Google Search Console y enviar `sitemap.xml`.
 - Nota: GitHub Pages no permite cabeceras HTTP propias, así que la CSP va en `<meta>` y no se puede usar `frame-ancestors` (protección anti-iframe), que solo funciona como cabecera.
