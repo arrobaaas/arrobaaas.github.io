@@ -271,61 +271,249 @@
         </div>
       </section>
 
-      <!-- ===================== SECCIONES (contenido en la Fase 3 y 4) ===================== -->
+      <!-- ===================== SECCIONES =====================
+           Las zonas [data-render] se rellenan desde content/<idioma>.json (src/js/content.js). -->
       <section
         id="sobre-mi"
         aria-labelledby="sobre-mi-titulo"
-        class="scroll-mt-20 border-t border-border"
+        class="scroll-mt-16 border-t border-border"
       >
-        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 id="sobre-mi-titulo" class="font-mono text-sm text-accent">01 · Sobre mí</h2>
-          <!-- TODO (Fase 3): perfil profesional + 3 pilares + métricas. -->
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+          <p class="font-mono text-sm text-accent" aria-hidden="true">01</p>
+          <h2
+            id="sobre-mi-titulo"
+            data-i18n="sections.about"
+            class="mt-1 text-3xl font-bold tracking-tight sm:text-4xl"
+          >
+            Sobre mí
+          </h2>
+          <div data-render="about" class="mt-10"></div>
+
+          <!-- Métricas rápidas: solo cifras verificadas en los repos. -->
+          <h3 class="sr-only" data-i18n="sections.metrics">Métricas</h3>
+          <dl data-render="metrics" class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4"></dl>
         </div>
       </section>
 
       <section
         id="proyectos"
         aria-labelledby="proyectos-titulo"
-        class="scroll-mt-20 border-t border-border"
+        class="scroll-mt-16 border-t border-border"
       >
-        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 id="proyectos-titulo" class="font-mono text-sm text-accent">02 · Proyectos</h2>
-          <!-- TODO (Fase 4): tarjetas de proyectos con filtros. -->
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+          <p class="font-mono text-sm text-accent" aria-hidden="true">02</p>
+          <h2
+            id="proyectos-titulo"
+            data-i18n="sections.projects"
+            class="mt-1 text-3xl font-bold tracking-tight sm:text-4xl"
+          >
+            Proyectos
+          </h2>
+          <!-- TODO (Fase 4): tarjetas de proyectos con filtros y "Otros proyectos". -->
         </div>
       </section>
 
       <section
         id="habilidades"
         aria-labelledby="habilidades-titulo"
-        class="scroll-mt-20 border-t border-border"
+        class="scroll-mt-16 border-t border-border"
       >
-        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 id="habilidades-titulo" class="font-mono text-sm text-accent">03 · Habilidades</h2>
-          <!-- TODO (Fase 3): chips agrupados. -->
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+          <p class="font-mono text-sm text-accent" aria-hidden="true">03</p>
+          <h2
+            id="habilidades-titulo"
+            data-i18n="sections.skills"
+            class="mt-1 text-3xl font-bold tracking-tight sm:text-4xl"
+          >
+            Habilidades
+          </h2>
+          <div data-render="skills" class="mt-10"></div>
         </div>
       </section>
 
       <section
         id="experiencia"
         aria-labelledby="experiencia-titulo"
-        class="scroll-mt-20 border-t border-border"
+        class="scroll-mt-16 border-t border-border"
       >
-        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 id="experiencia-titulo" class="font-mono text-sm text-accent">
-            04 · Experiencia y formación
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+          <p class="font-mono text-sm text-accent" aria-hidden="true">04</p>
+          <h2
+            id="experiencia-titulo"
+            data-i18n="sections.experience"
+            class="mt-1 text-3xl font-bold tracking-tight sm:text-4xl"
+          >
+            Experiencia y formación
           </h2>
-          <!-- TODO (Fase 3): línea de tiempo. -->
+          <div data-render="experience" class="mt-10"></div>
         </div>
       </section>
 
       <section
         id="contacto"
         aria-labelledby="contacto-titulo"
-        class="scroll-mt-20 border-t border-border"
+        class="scroll-mt-16 border-t border-border"
       >
-        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 id="contacto-titulo" class="font-mono text-sm text-accent">05 · Contacto</h2>
-          <!-- TODO (Fase 3): correo con botón copiar, LinkedIn, GitHub y formulario Formspree. -->
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+          <p class="font-mono text-sm text-accent" aria-hidden="true">05</p>
+          <h2
+            id="contacto-titulo"
+            data-i18n="sections.contact"
+            class="mt-1 text-3xl font-bold tracking-tight sm:text-4xl"
+          >
+            Contacto
+          </h2>
+          <div class="mt-10 grid gap-12 lg:grid-cols-2">
+            <!-- Datos de contacto (el teléfono NO se publica por privacidad). -->
+            <div data-reveal>
+              <p class="text-lg text-pretty" data-i18n="contact.intro">
+                Busco una práctica o un puesto como Desarrollador Junior o en Soporte TI. Si crees
+                que puedo aportar a tu equipo, escríbeme.
+              </p>
+
+              <div class="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href="mailto:nicolas.alejandro.reyeso@gmail.com"
+                  class="font-mono text-sm break-all text-accent underline decoration-border underline-offset-4 hover:decoration-accent sm:text-base"
+                  >nicolas.alejandro.reyeso@gmail.com</a
+                >
+                <button
+                  type="button"
+                  data-copy="nicolas.alejandro.reyeso@gmail.com"
+                  data-copied-text="¡Correo copiado!"
+                  data-error-text="No se pudo copiar. Selecciónalo y cópialo manualmente."
+                  aria-describedby="copy-status"
+                  data-i18n="contact.copy"
+                  class="rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium transition hover:border-accent"
+                >
+                  Copiar correo
+                </button>
+              </div>
+              <p id="copy-status" class="mt-2 min-h-5 text-sm" role="status" aria-live="polite"></p>
+
+              <ul class="mt-8 space-y-3">
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/nicolas-reyes-575777447"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-3 text-muted transition-colors hover:text-fg"
+                  >
+                    <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path
+                        d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
+                      />
+                    </svg>
+                    linkedin.com/in/nicolas-reyes-575777447
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/arrobaaas"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-3 text-muted transition-colors hover:text-fg"
+                  >
+                    <svg class="size-5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <path
+                        d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+                      />
+                    </svg>
+                    github.com/arrobaaas
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Formulario: Formspree (sin claves; el ID del formulario es público).
+                 Sin JS funciona como POST normal; con JS se envía con fetch (contact.js). -->
+            <form
+              action="https://formspree.io/f/mrpkzkpv"
+              method="POST"
+              data-contact-form
+              data-sending-text="Enviando…"
+              data-success-text="¡Gracias! Tu mensaje llegó. Te responderé por correo."
+              data-error-text="No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme directamente al correo."
+              aria-labelledby="form-titulo"
+              class="rounded-xl border border-border bg-surface p-5 sm:p-6"
+              data-reveal
+            >
+              <h3 id="form-titulo" data-i18n="contact.formTitle" class="text-lg font-semibold">
+                Envíame un mensaje
+              </h3>
+
+              <input type="hidden" name="_subject" value="Nuevo mensaje desde el portafolio" />
+              <!-- Campo trampa anti-bots: invisible para personas, los bots suelen llenarlo. -->
+              <div class="hidden" aria-hidden="true">
+                <label
+                  >No llenar este campo
+                  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"
+                /></label>
+              </div>
+
+              <div class="mt-5 space-y-4">
+                <div>
+                  <label
+                    for="f-nombre"
+                    data-i18n="contact.name"
+                    class="mb-1 block text-sm font-medium"
+                    >Nombre</label
+                  >
+                  <input
+                    id="f-nombre"
+                    name="nombre"
+                    type="text"
+                    required
+                    maxlength="100"
+                    autocomplete="name"
+                    class="w-full rounded-lg border border-border bg-bg px-3 py-2.5 focus:border-accent"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="f-correo"
+                    data-i18n="contact.emailLabel"
+                    class="mb-1 block text-sm font-medium"
+                    >Tu correo</label
+                  >
+                  <input
+                    id="f-correo"
+                    name="email"
+                    type="email"
+                    required
+                    maxlength="150"
+                    autocomplete="email"
+                    class="w-full rounded-lg border border-border bg-bg px-3 py-2.5 focus:border-accent"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="f-mensaje"
+                    data-i18n="contact.message"
+                    class="mb-1 block text-sm font-medium"
+                    >Mensaje</label
+                  >
+                  <textarea
+                    id="f-mensaje"
+                    name="mensaje"
+                    required
+                    rows="5"
+                    maxlength="3000"
+                    class="w-full rounded-lg border border-border bg-bg px-3 py-2.5 focus:border-accent"
+                  ></textarea>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                data-i18n="contact.send"
+                class="mt-5 w-full rounded-lg bg-accent px-5 py-3 font-semibold text-on-accent transition hover:brightness-110 disabled:opacity-60 sm:w-auto"
+              >
+                Enviar mensaje
+              </button>
+              <p data-form-status class="mt-3 min-h-5 text-sm" role="status" aria-live="polite"></p>
+            </form>
+          </div>
         </div>
       </section>
     </main>

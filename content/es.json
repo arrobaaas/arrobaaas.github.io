@@ -1,0 +1,170 @@
+{
+  "sections": {
+    "about": "Sobre mí",
+    "metrics": "Métricas",
+    "projects": "Proyectos",
+    "skills": "Habilidades",
+    "experience": "Experiencia y formación",
+    "contact": "Contacto"
+  },
+  "about": {
+    "lead": "Estudiante de cuarto año de Ingeniería Civil en Computación e Informática en la Universidad Mayor.",
+    "paragraphs": [
+      "Desarrollo aplicaciones web de punta a punta: modelo los datos, construyo las APIs, diseño las interfaces y las despliego en la nube. En mis proyectos pongo el énfasis en la seguridad, las pruebas automatizadas y el código mantenible.",
+      "Complemento esta base con experiencia en atención al cliente y gestión operativa en retail: sé trabajar bajo presión, en equipo y pensando en las personas que usan lo que construyo.",
+      "Uso asistentes de IA como Claude Code para avanzar más rápido, pero reviso, pruebo y entiendo cada cambio antes de integrarlo."
+    ],
+    "pillars": [
+      {
+        "icon": "stack",
+        "title": "Full-stack de punta a punta",
+        "text": "Modelo de datos, API REST, interfaz y despliegue. En Agro-Colab, proyecto en equipo, desarrollé la API en FastAPI (37 endpoints) y la SPA en JavaScript."
+      },
+      {
+        "icon": "shield",
+        "title": "Seguridad desde el diseño",
+        "text": "Tokens firmados HMAC-SHA256, bcrypt, Row Level Security, CSP estricta, rate limiting y requisitos de la Ley 21.719 desde el primer día."
+      },
+      {
+        "icon": "check",
+        "title": "Pruebas y CI/CD",
+        "text": "Tests en cada push con GitHub Actions: 290 en Agro-Colab, contra SQLite y PostgreSQL, y 81 en PACS Web, con ~89 % de cobertura."
+      }
+    ]
+  },
+  "metrics": [
+    {
+      "value": "3",
+      "label": "proyectos destacados",
+      "note": "con caso de estudio"
+    },
+    {
+      "value": "370+",
+      "label": "tests automatizados",
+      "note": "290 Agro-Colab · 81 PACS Web"
+    },
+    {
+      "value": "~89 %",
+      "label": "cobertura de tests",
+      "note": "PACS Web"
+    },
+    {
+      "value": "4.º",
+      "label": "año de carrera",
+      "note": "Universidad Mayor"
+    }
+  ],
+  "skills": {
+    "groups": [
+      {
+        "name": "Lenguajes",
+        "items": ["Java", "Python", "JavaScript", "C++", "SQL"]
+      },
+      {
+        "name": "Web y backend",
+        "items": [
+          "FastAPI",
+          "SQLAlchemy",
+          "Pydantic",
+          "APIs REST",
+          "Supabase",
+          "PostgreSQL",
+          "SQLite",
+          "Tailwind CSS",
+          "HTML5 / CSS3"
+        ]
+      },
+      {
+        "name": "Calidad y DevOps",
+        "items": ["Git", "GitHub Actions", "CI/CD", "Vitest", "pytest", "ESLint"]
+      },
+      {
+        "name": "Infraestructura",
+        "items": ["Linux", "Nginx", "Redes", "Render", "GitHub Pages", "Servicios systemd"]
+      },
+      {
+        "name": "Seguridad",
+        "items": [
+          "Tokens HMAC-SHA256",
+          "bcrypt",
+          "Row Level Security",
+          "Content-Security-Policy",
+          "Rate limiting",
+          "Ley 21.719 (datos personales)"
+        ]
+      },
+      {
+        "name": "IA aplicada",
+        "items": ["Anthropic SDK / Claude", "Embeddings (sentence-transformers)"]
+      }
+    ],
+    "softTitle": "Competencias transversales",
+    "soft": [
+      "Trabajo en equipo",
+      "Resolución de problemas",
+      "Trabajo bajo presión",
+      "Organización y mejora de procesos"
+    ],
+    "languagesTitle": "Idiomas",
+    "languages": ["Español nativo", "Inglés intermedio (B1)"]
+  },
+  "experience": {
+    "workTitle": "Experiencia laboral",
+    "work": [
+      {
+        "role": "Auxiliar de Servicio de Atención al Cliente",
+        "org": "Jumbo (Cencosud)",
+        "meta": "Jornada parcial · Santiago",
+        "period": "jul. 2026 – actualidad",
+        "current": true,
+        "bullets": [
+          "Gestión operativa y organización de tareas, con foco en optimizar procesos.",
+          "Apoyo en la gestión de inventarios.",
+          "Coordinación con el equipo en un entorno de alta afluencia de público."
+        ],
+        "tags": ["Atención a usuarios", "Procesos", "Trabajo en equipo"]
+      },
+      {
+        "role": "Barista",
+        "org": "Starbucks",
+        "meta": "Jornada parcial · Santiago",
+        "period": "sept. 2025 – feb. 2026",
+        "current": false,
+        "bullets": [
+          "Atención personalizada en un entorno dinámico y de alta exigencia.",
+          "Trabajo en equipo y gestión del tiempo en horarios de alta demanda."
+        ],
+        "tags": ["Atención a usuarios", "Trabajo bajo presión", "Gestión del tiempo"]
+      }
+    ],
+    "educationTitle": "Formación",
+    "education": [
+      {
+        "role": "Ingeniería Civil en Computación e Informática",
+        "org": "Universidad Mayor",
+        "meta": "Cuarto año · Santiago",
+        "period": "mar. 2023 – nov. 2028",
+        "current": true,
+        "bullets": [
+          "Cursos aplicados: Arquitectura de Desarrollo (Móvil y Web) y laboratorio de redes y seguridad en Linux."
+        ],
+        "tags": []
+      }
+    ]
+  },
+  "contact": {
+    "intro": "Busco una práctica o un puesto como Desarrollador Junior o en Soporte TI. Si crees que puedo aportar a tu equipo, escríbeme.",
+    "email": "nicolas.alejandro.reyeso@gmail.com",
+    "copy": "Copiar correo",
+    "copied": "¡Correo copiado!",
+    "copyError": "No se pudo copiar. Selecciónalo y cópialo manualmente.",
+    "formTitle": "Envíame un mensaje",
+    "name": "Nombre",
+    "emailLabel": "Tu correo",
+    "message": "Mensaje",
+    "send": "Enviar mensaje",
+    "sending": "Enviando…",
+    "success": "¡Gracias! Tu mensaje llegó. Te responderé por correo.",
+    "error": "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme directamente al correo."
+  }
+}

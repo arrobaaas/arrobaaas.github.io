@@ -18,4 +18,6 @@
     theme = prefersLight ? 'light' : 'dark';
   }
   document.documentElement.setAttribute('data-theme', theme);
+  // Marca que hay JavaScript: el CSS solo oculta lo animable si existe esta clase.
+  document.documentElement.classList.add('js');
 })();
