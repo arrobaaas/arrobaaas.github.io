@@ -17,7 +17,7 @@
     "theme": "Dark mode",
     "menu": "Open menu",
     "langCode": "ES",
-    "langLabel": "Switch language to Spanish"
+    "langLabel": "ES: switch language to Spanish"
   },
   "hero": {
     "photoAlt": "Photo of Nicolás Reyes Orellana",
@@ -80,14 +80,33 @@
     ]
   },
   "metrics": [
-    { "value": "3", "label": "featured projects", "note": "with case studies" },
-    { "value": "370+", "label": "automated tests", "note": "290 Agro-Colab · 81 PACS Web" },
-    { "value": "~89%", "label": "test coverage", "note": "PACS Web" },
-    { "value": "4th", "label": "year of degree", "note": "Universidad Mayor" }
+    {
+      "value": "3",
+      "label": "featured projects",
+      "note": "with case studies"
+    },
+    {
+      "value": "370+",
+      "label": "automated tests",
+      "note": "290 Agro-Colab · 81 PACS Web"
+    },
+    {
+      "value": "~89%",
+      "label": "test coverage",
+      "note": "PACS Web"
+    },
+    {
+      "value": "4th",
+      "label": "year of degree",
+      "note": "Universidad Mayor"
+    }
   ],
   "skills": {
     "groups": [
-      { "name": "Languages", "items": ["Java", "Python", "JavaScript", "C++", "SQL"] },
+      {
+        "name": "Languages",
+        "items": ["Java", "Python", "JavaScript", "C++", "SQL"]
+      },
       {
         "name": "Web and backend",
         "items": [
@@ -296,10 +315,22 @@
             "Architecture, HTTP contract, security and race condition tests."
           ],
           "metrics": [
-            { "value": "290", "label": "tests in CI" },
-            { "value": "37", "label": "REST endpoints" },
-            { "value": "190+", "label": "commits" },
-            { "value": "3", "label": "user roles" }
+            {
+              "value": "290",
+              "label": "tests in CI"
+            },
+            {
+              "value": "37",
+              "label": "REST endpoints"
+            },
+            {
+              "value": "190+",
+              "label": "commits"
+            },
+            {
+              "value": "3",
+              "label": "user roles"
+            }
           ],
           "learned": [
             "That checking before writing is not enough under concurrency: the guarantee has to live in the database.",
@@ -365,10 +396,22 @@
           ],
           "testing": ["A GitHub Action rebuilds the graph automatically whenever sources change."],
           "metrics": [
-            { "value": "71", "label": "commits" },
-            { "value": "74", "label": "hash-pinned dependencies" },
-            { "value": "0.45", "label": "similarity threshold" },
-            { "value": "0", "label": "servers of its own" }
+            {
+              "value": "71",
+              "label": "commits"
+            },
+            {
+              "value": "74",
+              "label": "hash-pinned dependencies"
+            },
+            {
+              "value": "0.45",
+              "label": "similarity threshold"
+            },
+            {
+              "value": "0",
+              "label": "servers of its own"
+            }
           ],
           "learned": [
             "That a Git repository can act as the database and job queue for a small project, without paying for servers.",
@@ -438,10 +481,22 @@
             "They cover XSS, upload integrity, viewer race conditions and detection of identifying data."
           ],
           "metrics": [
-            { "value": "81", "label": "tests in CI" },
-            { "value": "~89%", "label": "line coverage" },
-            { "value": "4", "label": "Hounsfield unit presets" },
-            { "value": "6", "label": "single-responsibility classes" }
+            {
+              "value": "81",
+              "label": "tests in CI"
+            },
+            {
+              "value": "~89%",
+              "label": "line coverage"
+            },
+            {
+              "value": "4",
+              "label": "Hounsfield unit presets"
+            },
+            {
+              "value": "6",
+              "label": "single-responsibility classes"
+            }
           ],
           "learned": [
             "That dependency injection makes code easy to test.",

@@ -45,8 +45,8 @@ jobs:
           mkdir _site
           cp -r index.html proyectos assets content _site/
           mkdir -p _site/src && cp -r src/js _site/src/
-          # Archivos opcionales (se agregan en fases siguientes).
-          for f in 404.html robots.txt sitemap.xml; do [ -f "$f" ] && cp "$f" _site/ || true; done
+          cp 404.html robots.txt sitemap.xml _site/
+          cp -r .well-known _site/
 
       - uses: actions/configure-pages@v5
 

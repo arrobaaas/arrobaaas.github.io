@@ -35,3 +35,10 @@ Datos o decisiones que faltan. Cada uno tiene su `TODO` en el código cuando cor
 
 - El README de **Web_Dicom_Medical** ya está actualizado (tests, arquitectura, hoja de ruta). La Fase 9 será más corta de lo previsto.
 - Segundo Cerebro comparte origen (`arrobaaas.github.io`) con este portafolio: el portafolio no debe cargar **nunca** scripts de terceros (la CSP `script-src 'self'` lo garantiza).
+
+## SEO y difusión (Fase 6)
+
+- [ ] Medir con **Lighthouse** (queda automatizado en CI en la Fase 7).
+- [ ] Al publicar, revisar la vista previa en LinkedIn con https://www.linkedin.com/post-inspector/ (pegar `https://arrobaaas.github.io`).
+- [ ] Opcional: registrar el sitio en Google Search Console y enviar `sitemap.xml`.
+- Nota: GitHub Pages no permite cabeceras HTTP propias, así que la CSP va en `<meta>` y no se puede usar `frame-ancestors` (protección anti-iframe), que solo funciona como cabecera.

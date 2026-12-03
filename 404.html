@@ -10,7 +10,11 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="robots" content="noindex" />
     <title data-i18n="notFound.metaTitle">404 · Página no encontrada · Nicolás Reyes</title>
-    <meta name="theme-color" content="#0a0e14" />
+    <meta name="theme-color" content="#0a0e14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
     <!-- Rutas absolutas: GitHub Pages sirve esta página para cualquier URL que no exista,
          a cualquier profundidad (por ejemplo /proyectos/algo/que/no/existe). -->
     <script src="/src/js/theme-init.js"></script>
@@ -37,7 +41,7 @@
             data-lang-toggle
             data-i18n="nav.langCode"
             data-i18n-attrs="aria-label:nav.langLabel"
-            aria-label="Cambiar idioma a inglés"
+            aria-label="EN: cambiar idioma a inglés"
             class="grid h-10 min-w-10 place-items-center rounded-lg px-2 font-mono text-xs font-semibold text-muted transition-colors hover:bg-surface hover:text-fg"
           >
             EN
