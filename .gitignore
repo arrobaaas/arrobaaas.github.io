@@ -13,3 +13,7 @@ assets/css/
 # Nunca subir secretos
 .env
 .env.*
+
+# Sitio armado para publicar / auditar
+_site/
+.lighthouseci/

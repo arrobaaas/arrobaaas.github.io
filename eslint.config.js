@@ -3,7 +3,7 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
-  { ignores: ['node_modules/', 'assets/'] },
+  { ignores: ['node_modules/', 'assets/', '_site/', '.lighthouseci/'] },
   js.configs.recommended,
   {
     // Código del sitio: se ejecuta en el navegador como ES modules.
@@ -12,7 +12,7 @@ export default [
   },
   {
     // Tests y archivos de configuración: se ejecutan en Node.
-    files: ['tests/**/*.js', '*.config.js'],
+    files: ['tests/**/*.js', '*.config.js', 'scripts/**/*.mjs'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',

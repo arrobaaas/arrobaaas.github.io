@@ -2,3 +2,5 @@ node_modules/
 assets/css/
 assets/fonts/
 package-lock.json
+_site/
+.lighthouseci/
