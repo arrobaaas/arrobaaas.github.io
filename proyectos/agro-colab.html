@@ -65,6 +65,18 @@
     />
     <link rel="stylesheet" href="../assets/css/styles.css" />
     <script type="module" src="../src/js/main.js"></script>
+    <!-- modulepreload: descarga en paralelo los módulos que importa main.js
+         (sin esto el navegador los descubre en cadena, uno tras otro). -->
+    <link rel="modulepreload" href="../src/js/theme.js" />
+    <link rel="modulepreload" href="../src/js/nav.js" />
+    <link rel="modulepreload" href="../src/js/hero-graph.js" />
+    <link rel="modulepreload" href="../src/js/content.js" />
+    <link rel="modulepreload" href="../src/js/dom.js" />
+    <link rel="modulepreload" href="../src/js/projects.js" />
+    <link rel="modulepreload" href="../src/js/case-study.js" />
+    <link rel="modulepreload" href="../src/js/contact.js" />
+    <link rel="modulepreload" href="../src/js/reveal.js" />
+    <link rel="modulepreload" href="../src/js/i18n.js" />
   </head>
 
   <!-- Página de caso de estudio: el contenido se genera desde content/projects.json
