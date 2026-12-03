@@ -1,0 +1,15 @@
+# Dependencias
+node_modules/
+
+# CSS compilado (se genera en CI con `npm run build`)
+assets/css/
+
+# Sistema / editores
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# Nunca subir secretos
+.env
+.env.*

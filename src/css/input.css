@@ -1,0 +1,141 @@
+/*
+ * Hoja de estilos de entrada para Tailwind CSS v4.
+ * Se compila a assets/css/styles.css con `npm run build` (o `npm run dev` en modo watch).
+ *
+ * Los colores se definen como variables CSS "semánticas" (--bg, --fg, --accent...)
+ * y cambian según dos atributos en <html> (o en cualquier contenedor):
+ *   - data-theme="dark" | "light"   → modo oscuro / claro
+ *   - data-palette="a" | "b"        → paleta A (verde terminal) o B (cian ingeniería)
+ * Así el HTML solo usa clases como `bg-bg`, `text-fg`, `text-accent` y no hay que
+ * duplicar estilos para cada tema.
+ */
+@import 'tailwindcss';
+
+/* Variante `dark:` ligada al atributo data-theme (no a la media query),
+   porque el usuario puede forzar el tema con el toggle. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ---------- Fuentes auto-hospedadas (variables, subconjunto latino) ---------- */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/inter-var-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Variable';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-var-latin.woff2') format('woff2');
+}
+
+/* ---------- Tokens de diseño expuestos a Tailwind ---------- */
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-on-accent: var(--on-accent);
+}
+
+/* ---------- Paletas ----------
+   Todas las combinaciones texto/fondo cumplen WCAG 2.1 AA (≥ 4.5:1).
+   Paleta B es la predeterminada (selector :root); la A se activa con data-palette="a". */
+
+/* Paleta B · Cian ingeniería — oscuro */
+:root,
+[data-palette='b'] {
+  --bg: #0a0e14;
+  --surface: #111823;
+  --border: #1f2a3a;
+  --fg: #e4eaf2;
+  --muted: #93a1b5;
+  --accent: #22d3ee;
+  --accent-2: #818cf8;
+  --on-accent: #0a0e14;
+  color-scheme: dark;
+}
+
+/* Paleta B · Cian ingeniería — claro */
+[data-theme='light'],
+[data-theme='light'] [data-palette='b'],
+[data-palette='b'][data-theme='light'] {
+  --bg: #f7f9fc;
+  --surface: #ffffff;
+  --border: #dbe2ec;
+  --fg: #0b1220;
+  --muted: #475569;
+  --accent: #0e7490;
+  --accent-2: #4f46e5;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+
+/* Paleta A · Verde terminal — oscuro */
+[data-palette='a'] {
+  --bg: #0b0f0c;
+  --surface: #131a15;
+  --border: #223026;
+  --fg: #e6ede7;
+  --muted: #9aa79d;
+  --accent: #3ddc84;
+  --accent-2: #a3e635;
+  --on-accent: #0b0f0c;
+  color-scheme: dark;
+}
+
+/* Paleta A · Verde terminal — claro */
+[data-theme='light'] [data-palette='a'],
+[data-palette='a'][data-theme='light'],
+[data-theme='light'][data-palette='a'] {
+  --bg: #f6f8f6;
+  --surface: #ffffff;
+  --border: #d6dfd8;
+  --fg: #0f1a12;
+  --muted: #4b5a4f;
+  --accent: #0f7a3d;
+  --accent-2: #4d7c0f;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    @apply bg-bg font-sans text-fg antialiased;
+    scroll-behavior: smooth;
+  }
+
+  /* Foco siempre visible al navegar con teclado (WCAG 2.4.7). */
+  :focus-visible {
+    @apply rounded-sm outline-2 outline-offset-2 outline-accent;
+  }
+
+  ::selection {
+    @apply bg-accent text-on-accent;
+  }
+}
+
+/* Sin animaciones ni scroll suave si el usuario lo pidió en su sistema. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

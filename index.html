@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- CSP estricta: sin JS ni estilos inline, solo recursos del propio dominio. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
+    />
+    <title>Propuesta de paletas · Portafolio Nicolás Reyes</title>
+    <meta name="robots" content="noindex" />
+    <link
+      rel="preload"
+      href="assets/fonts/inter-var-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <!--
+    FASE 1 · Página temporal para elegir paleta.
+    Cada panel fija su propia paleta y tema con data-palette / data-theme,
+    así se comparan las 4 variantes sin JavaScript. Se reemplaza en la Fase 2.
+  -->
+  <body class="min-h-screen p-4 sm:p-8">
+    <main class="mx-auto max-w-6xl">
+      <h1 class="mb-2 font-mono text-sm text-muted">// fase-1 · propuesta de paletas</h1>
+      <p class="mb-8 text-2xl font-semibold">Elige la paleta A o la B</p>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <!-- Se repite el mismo panel con distinta paleta/tema. -->
+        <section
+          data-palette="a"
+          data-theme="dark"
+          class="rounded-xl border border-border bg-bg p-6 text-fg"
+        >
+          <p class="font-mono text-xs text-muted">A · Verde terminal · oscuro</p>
+          <h2 class="mt-3 text-3xl font-bold">Nicolás Reyes Orellana</h2>
+          <p class="mt-1 font-mono text-sm text-accent">&gt; Backend &amp; Infraestructura TI</p>
+          <p class="mt-4 text-muted">Junior que construye software completo, seguro y probado.</p>
+          <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
+            <span class="rounded-full border border-border bg-surface px-3 py-1">FastAPI</span>
+            <span class="rounded-full border border-border bg-surface px-3 py-1 text-accent-2"
+              >pytest</span
+            >
+            <span class="rounded-full border border-border bg-surface px-3 py-1">PostgreSQL</span>
+          </div>
+          <a
+            href="#"
+            class="mt-6 inline-block rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent"
+            >Ver proyectos</a
+          >
+        </section>
+
+        <section
+          data-palette="b"
+          data-theme="dark"
+          class="rounded-xl border border-border bg-bg p-6 text-fg"
+        >
+          <p class="font-mono text-xs text-muted">B · Cian ingeniería · oscuro</p>
+          <h2 class="mt-3 text-3xl font-bold">Nicolás Reyes Orellana</h2>
+          <p class="mt-1 font-mono text-sm text-accent">&gt; Backend &amp; Infraestructura TI</p>
+          <p class="mt-4 text-muted">Junior que construye software completo, seguro y probado.</p>
+          <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
+            <span class="rounded-full border border-border bg-surface px-3 py-1">FastAPI</span>
+            <span class="rounded-full border border-border bg-surface px-3 py-1 text-accent-2"
+              >pytest</span
+            >
+            <span class="rounded-full border border-border bg-surface px-3 py-1">PostgreSQL</span>
+          </div>
+          <a
+            href="#"
+            class="mt-6 inline-block rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent"
+            >Ver proyectos</a
+          >
+        </section>
+
+        <section
+          data-palette="a"
+          data-theme="light"
+          class="rounded-xl border border-border bg-bg p-6 text-fg"
+        >
+          <p class="font-mono text-xs text-muted">A · Verde terminal · claro</p>
+          <h2 class="mt-3 text-3xl font-bold">Nicolás Reyes Orellana</h2>
+          <p class="mt-1 font-mono text-sm text-accent">&gt; Backend &amp; Infraestructura TI</p>
+          <p class="mt-4 text-muted">Junior que construye software completo, seguro y probado.</p>
+          <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
+            <span class="rounded-full border border-border bg-surface px-3 py-1">FastAPI</span>
+            <span class="rounded-full border border-border bg-surface px-3 py-1 text-accent-2"
+              >pytest</span
+            >
+            <span class="rounded-full border border-border bg-surface px-3 py-1">PostgreSQL</span>
+          </div>
+          <a
+            href="#"
+            class="mt-6 inline-block rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent"
+            >Ver proyectos</a
+          >
+        </section>
+
+        <section
+          data-palette="b"
+          data-theme="light"
+          class="rounded-xl border border-border bg-bg p-6 text-fg"
+        >
+          <p class="font-mono text-xs text-muted">B · Cian ingeniería · claro</p>
+          <h2 class="mt-3 text-3xl font-bold">Nicolás Reyes Orellana</h2>
+          <p class="mt-1 font-mono text-sm text-accent">&gt; Backend &amp; Infraestructura TI</p>
+          <p class="mt-4 text-muted">Junior que construye software completo, seguro y probado.</p>
+          <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
+            <span class="rounded-full border border-border bg-surface px-3 py-1">FastAPI</span>
+            <span class="rounded-full border border-border bg-surface px-3 py-1 text-accent-2"
+              >pytest</span
+            >
+            <span class="rounded-full border border-border bg-surface px-3 py-1">PostgreSQL</span>
+          </div>
+          <a
+            href="#"
+            class="mt-6 inline-block rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent"
+            >Ver proyectos</a
+          >
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
