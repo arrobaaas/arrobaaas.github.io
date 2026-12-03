@@ -4,9 +4,9 @@ Datos o decisiones que faltan. Cada uno tiene su `TODO` en el código cuando cor
 
 ## Decisiones
 
-- [ ] Elegir paleta: **A · Verde terminal** o **B · Cian ingeniería** (ver `index.html` temporal).
-- [ ] Servicio de formulario de contacto: Formspree (ID del formulario) o solo `mailto:`.
-- [ ] ¿Foto personal para hero / imagen OG, o diseño sin foto?
+- [x] Paleta elegida: **B · Cian ingeniería**.
+- [ ] Formulario: **Formspree** (elegido). Falta crear el formulario en formspree.io y pasar su ID (`https://formspree.io/f/XXXXXXX`).
+- [ ] Foto: la de LinkedIn. Falta guardarla en el equipo (ej. `~/Descargas/foto.jpg`) para convertirla a WebP.
 
 ## Datos por confirmar
 

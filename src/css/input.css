@@ -3,11 +3,8 @@
  * Se compila a assets/css/styles.css con `npm run build` (o `npm run dev` en modo watch).
  *
  * Los colores se definen como variables CSS "semánticas" (--bg, --fg, --accent...)
- * y cambian según dos atributos en <html> (o en cualquier contenedor):
- *   - data-theme="dark" | "light"   → modo oscuro / claro
- *   - data-palette="a" | "b"        → paleta A (verde terminal) o B (cian ingeniería)
- * Así el HTML solo usa clases como `bg-bg`, `text-fg`, `text-accent` y no hay que
- * duplicar estilos para cada tema.
+ * que cambian según <html data-theme="dark" | "light">. Así el HTML solo usa clases
+ * como `bg-bg`, `text-fg`, `text-accent` y no hay que duplicar estilos por tema.
  */
 @import 'tailwindcss';
 
@@ -47,13 +44,13 @@
   --color-on-accent: var(--on-accent);
 }
 
-/* ---------- Paletas ----------
+/* ---------- Paleta "Cian ingeniería" ----------
    Todas las combinaciones texto/fondo cumplen WCAG 2.1 AA (≥ 4.5:1).
-   Paleta B es la predeterminada (selector :root); la A se activa con data-palette="a". */
+   El tema lo fija src/js/theme-init.js en <html data-theme="..."> antes de pintar. */
 
-/* Paleta B · Cian ingeniería — oscuro */
+/* Oscuro (predeterminado) */
 :root,
-[data-palette='b'] {
+[data-theme='dark'] {
   --bg: #0a0e14;
   --surface: #111823;
   --border: #1f2a3a;
@@ -65,10 +62,8 @@
   color-scheme: dark;
 }
 
-/* Paleta B · Cian ingeniería — claro */
-[data-theme='light'],
-[data-theme='light'] [data-palette='b'],
-[data-palette='b'][data-theme='light'] {
+/* Claro */
+[data-theme='light'] {
   --bg: #f7f9fc;
   --surface: #ffffff;
   --border: #dbe2ec;
@@ -76,34 +71,6 @@
   --muted: #475569;
   --accent: #0e7490;
   --accent-2: #4f46e5;
-  --on-accent: #ffffff;
-  color-scheme: light;
-}
-
-/* Paleta A · Verde terminal — oscuro */
-[data-palette='a'] {
-  --bg: #0b0f0c;
-  --surface: #131a15;
-  --border: #223026;
-  --fg: #e6ede7;
-  --muted: #9aa79d;
-  --accent: #3ddc84;
-  --accent-2: #a3e635;
-  --on-accent: #0b0f0c;
-  color-scheme: dark;
-}
-
-/* Paleta A · Verde terminal — claro */
-[data-theme='light'] [data-palette='a'],
-[data-palette='a'][data-theme='light'],
-[data-theme='light'][data-palette='a'] {
-  --bg: #f6f8f6;
-  --surface: #ffffff;
-  --border: #d6dfd8;
-  --fg: #0f1a12;
-  --muted: #4b5a4f;
-  --accent: #0f7a3d;
-  --accent-2: #4d7c0f;
   --on-accent: #ffffff;
   color-scheme: light;
 }
@@ -137,5 +104,17 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Utilidades propias ---------- */
+
+/* Desvanece el grafo del hero hacia el texto para no restarle legibilidad:
+   en móvil se difumina hacia abajo, en escritorio se concentra a la derecha. */
+@utility hero-graph-mask {
+  mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
+
+  @media (width >= 48rem) {
+    mask-image: linear-gradient(to right, transparent 25%, black 75%);
   }
 }

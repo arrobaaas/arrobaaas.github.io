@@ -1,15 +1,25 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- CSP estricta: sin JS ni estilos inline, solo recursos del propio dominio. -->
+    <!-- CSP estricta: sin JS ni estilos inline; todo se sirve desde el propio dominio.
+         form-action incluye Formspree para el formulario de contacto (Fase 3). -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; base-uri 'self'; form-action 'self' https://formspree.io; object-src 'none'"
     />
-    <title>Propuesta de paletas · Portafolio Nicolás Reyes</title>
-    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Nicolás Reyes Orellana · Backend & Infraestructura TI</title>
+    <meta
+      name="description"
+      content="Portafolio de Nicolás Reyes Orellana, estudiante de Ingeniería Civil en Computación e Informática. Proyectos web completos, seguros y probados."
+    />
+    <meta name="theme-color" content="#0a0e14" />
+
+    <!-- Tema antes de pintar (evita parpadeo). Script externo y bloqueante a propósito. -->
+    <script src="src/js/theme-init.js"></script>
+
     <link
       rel="preload"
       href="assets/fonts/inter-var-latin.woff2"
@@ -18,111 +28,319 @@
       crossorigin
     />
     <link rel="stylesheet" href="assets/css/styles.css" />
+    <script type="module" src="src/js/main.js"></script>
   </head>
-  <!--
-    FASE 1 · Página temporal para elegir paleta.
-    Cada panel fija su propia paleta y tema con data-palette / data-theme,
-    así se comparan las 4 variantes sin JavaScript. Se reemplaza en la Fase 2.
-  -->
-  <body class="min-h-screen p-4 sm:p-8">
-    <main class="mx-auto max-w-6xl">
-      <h1 class="mb-2 font-mono text-sm text-muted">// fase-1 · propuesta de paletas</h1>
-      <p class="mb-8 text-2xl font-semibold">Elige la paleta A o la B</p>
 
-      <div class="grid gap-6 md:grid-cols-2">
-        <!-- Se repite el mismo panel con distinta paleta/tema. -->
-        <section
-          data-palette="a"
-          data-theme="dark"
-          class="rounded-xl border border-border bg-bg p-6 text-fg"
-        >
-          <p class="font-mono text-xs text-muted">A · Verde terminal · oscuro</p>
-          <h2 class="mt-3 text-3xl font-bold">Nicolás Reyes Orellana</h2>
-          <p class="mt-1 font-mono text-sm text-accent">&gt; Backend &amp; Infraestructura TI</p>
-          <p class="mt-4 text-muted">Junior que construye software completo, seguro y probado.</p>
-          <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
-            <span class="rounded-full border border-border bg-surface px-3 py-1">FastAPI</span>
-            <span class="rounded-full border border-border bg-surface px-3 py-1 text-accent-2"
-              >pytest</span
-            >
-            <span class="rounded-full border border-border bg-surface px-3 py-1">PostgreSQL</span>
-          </div>
-          <a
-            href="#"
-            class="mt-6 inline-block rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent"
-            >Ver proyectos</a
-          >
-        </section>
+  <body class="min-h-screen bg-bg text-fg">
+    <!-- Enlace para saltar la navegación (teclado / lectores de pantalla). -->
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-on-accent"
+      >Saltar al contenido</a
+    >
 
-        <section
-          data-palette="b"
-          data-theme="dark"
-          class="rounded-xl border border-border bg-bg p-6 text-fg"
-        >
-          <p class="font-mono text-xs text-muted">B · Cian ingeniería · oscuro</p>
-          <h2 class="mt-3 text-3xl font-bold">Nicolás Reyes Orellana</h2>
-          <p class="mt-1 font-mono text-sm text-accent">&gt; Backend &amp; Infraestructura TI</p>
-          <p class="mt-4 text-muted">Junior que construye software completo, seguro y probado.</p>
-          <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
-            <span class="rounded-full border border-border bg-surface px-3 py-1">FastAPI</span>
-            <span class="rounded-full border border-border bg-surface px-3 py-1 text-accent-2"
-              >pytest</span
-            >
-            <span class="rounded-full border border-border bg-surface px-3 py-1">PostgreSQL</span>
-          </div>
-          <a
-            href="#"
-            class="mt-6 inline-block rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent"
-            >Ver proyectos</a
-          >
-        </section>
+    <!-- ===================== HEADER ===================== -->
+    <header class="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur">
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <a href="#inicio" class="font-mono text-sm font-semibold tracking-tight">
+          <span class="text-accent">~/</span>nicolas-reyes
+        </a>
 
-        <section
-          data-palette="a"
-          data-theme="light"
-          class="rounded-xl border border-border bg-bg p-6 text-fg"
-        >
-          <p class="font-mono text-xs text-muted">A · Verde terminal · claro</p>
-          <h2 class="mt-3 text-3xl font-bold">Nicolás Reyes Orellana</h2>
-          <p class="mt-1 font-mono text-sm text-accent">&gt; Backend &amp; Infraestructura TI</p>
-          <p class="mt-4 text-muted">Junior que construye software completo, seguro y probado.</p>
-          <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
-            <span class="rounded-full border border-border bg-surface px-3 py-1">FastAPI</span>
-            <span class="rounded-full border border-border bg-surface px-3 py-1 text-accent-2"
-              >pytest</span
-            >
-            <span class="rounded-full border border-border bg-surface px-3 py-1">PostgreSQL</span>
-          </div>
-          <a
-            href="#"
-            class="mt-6 inline-block rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent"
-            >Ver proyectos</a
-          >
-        </section>
+        <!-- Navegación de escritorio -->
+        <nav aria-label="Principal" class="hidden md:block">
+          <ul class="flex items-center gap-6 text-sm text-muted">
+            <li><a href="#sobre-mi" class="transition-colors hover:text-fg">Sobre mí</a></li>
+            <li><a href="#proyectos" class="transition-colors hover:text-fg">Proyectos</a></li>
+            <li><a href="#habilidades" class="transition-colors hover:text-fg">Habilidades</a></li>
+            <li><a href="#experiencia" class="transition-colors hover:text-fg">Experiencia</a></li>
+            <li><a href="#contacto" class="transition-colors hover:text-fg">Contacto</a></li>
+          </ul>
+        </nav>
 
-        <section
-          data-palette="b"
-          data-theme="light"
-          class="rounded-xl border border-border bg-bg p-6 text-fg"
-        >
-          <p class="font-mono text-xs text-muted">B · Cian ingeniería · claro</p>
-          <h2 class="mt-3 text-3xl font-bold">Nicolás Reyes Orellana</h2>
-          <p class="mt-1 font-mono text-sm text-accent">&gt; Backend &amp; Infraestructura TI</p>
-          <p class="mt-4 text-muted">Junior que construye software completo, seguro y probado.</p>
-          <div class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
-            <span class="rounded-full border border-border bg-surface px-3 py-1">FastAPI</span>
-            <span class="rounded-full border border-border bg-surface px-3 py-1 text-accent-2"
-              >pytest</span
-            >
-            <span class="rounded-full border border-border bg-surface px-3 py-1">PostgreSQL</span>
-          </div>
-          <a
-            href="#"
-            class="mt-6 inline-block rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent"
-            >Ver proyectos</a
+        <div class="flex items-center gap-1">
+          <!-- Toggle de tema: muestra el sol en modo oscuro y la luna en modo claro. -->
+          <button
+            type="button"
+            data-theme-toggle
+            aria-pressed="true"
+            aria-label="Modo oscuro"
+            class="grid size-10 place-items-center rounded-lg text-muted transition-colors hover:bg-surface hover:text-fg"
           >
-        </section>
+            <svg
+              class="hidden size-5 dark:block"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+              />
+            </svg>
+            <svg
+              class="size-5 dark:hidden"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+          </button>
+
+          <!-- Botón de menú móvil -->
+          <button
+            type="button"
+            data-nav-toggle
+            aria-controls="menu-movil"
+            aria-expanded="false"
+            aria-label="Abrir menú"
+            class="grid size-10 place-items-center rounded-lg text-muted transition-colors hover:bg-surface hover:text-fg md:hidden"
+          >
+            <svg
+              class="size-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
       </div>
+
+      <!-- Menú móvil (oculto por defecto) -->
+      <nav
+        id="menu-movil"
+        aria-label="Principal (móvil)"
+        class="border-t border-border md:hidden"
+        hidden
+      >
+        <ul class="mx-auto flex max-w-6xl flex-col px-4 py-2 text-base">
+          <li>
+            <a href="#sobre-mi" class="block rounded-lg px-2 py-3 hover:bg-surface">Sobre mí</a>
+          </li>
+          <li>
+            <a href="#proyectos" class="block rounded-lg px-2 py-3 hover:bg-surface">Proyectos</a>
+          </li>
+          <li>
+            <a href="#habilidades" class="block rounded-lg px-2 py-3 hover:bg-surface"
+              >Habilidades</a
+            >
+          </li>
+          <li>
+            <a href="#experiencia" class="block rounded-lg px-2 py-3 hover:bg-surface"
+              >Experiencia</a
+            >
+          </li>
+          <li>
+            <a href="#contacto" class="block rounded-lg px-2 py-3 hover:bg-surface">Contacto</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenido" tabindex="-1">
+      <!-- ===================== HERO ===================== -->
+      <section id="inicio" aria-labelledby="hero-titulo" class="relative isolate overflow-hidden">
+        <!-- Grafo de nodos decorativo (guiño a Segundo Cerebro). -->
+        <canvas
+          id="hero-graph"
+          aria-hidden="true"
+          class="absolute inset-0 -z-10 h-full w-full opacity-35 hero-graph-mask md:opacity-80"
+        ></canvas>
+
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 md:py-32">
+          <div class="max-w-2xl">
+            <div class="flex items-center gap-4">
+              <!-- TODO: reemplazar las iniciales por la foto de LinkedIn
+                   (assets/img/nicolas-reyes.webp, 160x160, con alt="Foto de Nicolás Reyes Orellana"). -->
+              <div
+                class="grid size-16 shrink-0 place-items-center rounded-full border-2 border-accent bg-surface font-mono text-lg font-semibold text-accent sm:size-20"
+                aria-hidden="true"
+              >
+                NR
+              </div>
+              <p
+                class="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-3 py-1 text-xs font-medium sm:text-sm"
+              >
+                <span
+                  class="size-2 rounded-full bg-emerald-400 motion-safe:animate-pulse"
+                  aria-hidden="true"
+                ></span>
+                Disponible para práctica · Dev Junior · Soporte TI
+              </p>
+            </div>
+
+            <p class="mt-8 font-mono text-sm text-muted">
+              <span class="text-accent">$</span> whoami
+            </p>
+            <h1
+              id="hero-titulo"
+              class="mt-2 text-4xl font-bold tracking-tight text-balance sm:text-5xl md:text-6xl"
+            >
+              Nicolás Reyes Orellana
+            </h1>
+            <p class="mt-3 font-mono text-sm text-accent sm:text-base">
+              Estudiante de Ingeniería Civil en Computación e Informática · Backend &amp;
+              Infraestructura TI
+            </p>
+
+            <p class="mt-6 text-lg text-pretty sm:text-xl">
+              Construyo software completo, <strong class="text-accent">seguro</strong> y
+              <strong class="text-accent">probado</strong>: de la base de datos al despliegue, no
+              solo tutoriales.
+            </p>
+            <p class="mt-3 font-mono text-xs text-muted sm:text-sm">
+              tests automatizados · CI/CD · RLS · tokens firmados · CSP · Ley 21.719
+            </p>
+
+            <p class="mt-6 flex items-center gap-2 text-sm text-muted">
+              <svg
+                class="size-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
+                <circle cx="12" cy="9.5" r="2.5" />
+              </svg>
+              Santiago, Chile · Universidad Mayor, 4.º año
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#proyectos"
+                class="rounded-lg bg-accent px-5 py-3 font-semibold text-on-accent transition hover:brightness-110"
+                >Ver proyectos</a
+              >
+              <!-- TODO: copiar el CV actualizado en assets/CV_Nicolas_Reyes_Orellana.pdf -->
+              <a
+                href="assets/CV_Nicolas_Reyes_Orellana.pdf"
+                download
+                class="rounded-lg border border-border bg-surface px-5 py-3 font-semibold transition hover:border-accent"
+                >Descargar CV</a
+              >
+              <a
+                href="https://github.com/arrobaaas"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub de Nicolás Reyes (se abre en una pestaña nueva)"
+                class="grid size-12 place-items-center rounded-lg text-muted transition-colors hover:bg-surface hover:text-fg"
+              >
+                <svg class="size-6" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/nicolas-reyes-575777447"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn de Nicolás Reyes (se abre en una pestaña nueva)"
+                class="grid size-12 place-items-center rounded-lg text-muted transition-colors hover:bg-surface hover:text-fg"
+              >
+                <svg class="size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SECCIONES (contenido en la Fase 3 y 4) ===================== -->
+      <section
+        id="sobre-mi"
+        aria-labelledby="sobre-mi-titulo"
+        class="scroll-mt-20 border-t border-border"
+      >
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <h2 id="sobre-mi-titulo" class="font-mono text-sm text-accent">01 · Sobre mí</h2>
+          <!-- TODO (Fase 3): perfil profesional + 3 pilares + métricas. -->
+        </div>
+      </section>
+
+      <section
+        id="proyectos"
+        aria-labelledby="proyectos-titulo"
+        class="scroll-mt-20 border-t border-border"
+      >
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <h2 id="proyectos-titulo" class="font-mono text-sm text-accent">02 · Proyectos</h2>
+          <!-- TODO (Fase 4): tarjetas de proyectos con filtros. -->
+        </div>
+      </section>
+
+      <section
+        id="habilidades"
+        aria-labelledby="habilidades-titulo"
+        class="scroll-mt-20 border-t border-border"
+      >
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <h2 id="habilidades-titulo" class="font-mono text-sm text-accent">03 · Habilidades</h2>
+          <!-- TODO (Fase 3): chips agrupados. -->
+        </div>
+      </section>
+
+      <section
+        id="experiencia"
+        aria-labelledby="experiencia-titulo"
+        class="scroll-mt-20 border-t border-border"
+      >
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <h2 id="experiencia-titulo" class="font-mono text-sm text-accent">
+            04 · Experiencia y formación
+          </h2>
+          <!-- TODO (Fase 3): línea de tiempo. -->
+        </div>
+      </section>
+
+      <section
+        id="contacto"
+        aria-labelledby="contacto-titulo"
+        class="scroll-mt-20 border-t border-border"
+      >
+        <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <h2 id="contacto-titulo" class="font-mono text-sm text-accent">05 · Contacto</h2>
+          <!-- TODO (Fase 3): correo con botón copiar, LinkedIn, GitHub y formulario Formspree. -->
+        </div>
+      </section>
     </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="border-t border-border">
+      <div
+        class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6"
+      >
+        <p>© <span data-year>2026</span> Nicolás Reyes Orellana</p>
+        <p>
+          Hecho por Nicolás Reyes con HTML, Tailwind y JavaScript ·
+          <a
+            href="https://github.com/arrobaaas/arrobaaas.github.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline decoration-border underline-offset-4 hover:text-fg hover:decoration-accent"
+            >ver código</a
+          >
+        </p>
+      </div>
+    </footer>
   </body>
 </html>
