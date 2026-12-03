@@ -23,7 +23,7 @@ Datos o decisiones que faltan. Cada uno tiene su `TODO` en el código cuando cor
 
 ## Configuración
 
-- [ ] `gh auth login` (necesario para crear el repo en GitHub y hacer push).
+- [x] `gh` con sesión y permiso `workflow`; Pages publica con GitHub Actions.
 
 ## Revisar textos (Fase 4)
 
