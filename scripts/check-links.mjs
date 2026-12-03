@@ -29,7 +29,6 @@ const TYPES = {
 const SKIP = [
   /linkedin\.com/, // LinkedIn responde 999 a cualquier bot
   /formspree\.io/, // es el destino del formulario (POST), no una página
-  /CV_Nicolas_Reyes_Orellana\.pdf$/, // TODO: quitar cuando se suba el CV (ver PENDIENTES.md)
 ];
 
 const server = createServer(async (req, res) => {
