@@ -201,8 +201,12 @@ export function renderProjects(root, data, text, base = '') {
     h('p', { 'data-empty': true, hidden: true, class: 'mt-6 text-muted' }, ui.empty),
   );
 
-  root.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-filter]');
-    if (button) applyFilter(root, button.dataset.filter);
-  });
+  // Delegación de eventos: un solo listener aunque se vuelva a renderizar (cambio de idioma).
+  if (!root.dataset.filtersBound) {
+    root.dataset.filtersBound = 'true';
+    root.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-filter]');
+      if (button) applyFilter(root, button.dataset.filter);
+    });
+  }
 }

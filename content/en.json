@@ -1,0 +1,512 @@
+{
+  "meta": {
+    "index": {
+      "title": "Nicolás Reyes Orellana · Backend & IT Infrastructure",
+      "description": "Portfolio of Nicolás Reyes Orellana, Computer Science and Engineering student. Complete, secure and tested web projects."
+    }
+  },
+  "skip": "Skip to content",
+  "nav": {
+    "main": "Main",
+    "mobile": "Main (mobile)",
+    "about": "About",
+    "projects": "Projects",
+    "skills": "Skills",
+    "experience": "Experience",
+    "contact": "Contact",
+    "theme": "Dark mode",
+    "menu": "Open menu",
+    "langCode": "ES",
+    "langLabel": "Switch language to Spanish"
+  },
+  "hero": {
+    "photoAlt": "Photo of Nicolás Reyes Orellana",
+    "available": "Open to internships · Junior Developer · IT Support",
+    "title": "Computer Science and Engineering student · Backend & IT Infrastructure",
+    "value1": "I build complete, ",
+    "secure": "secure",
+    "and": " and ",
+    "tested": "tested",
+    "value2": " software: from the database to deployment, not just tutorials.",
+    "tags": "automated tests · CI/CD · RLS · signed tokens · CSP · Chilean data protection law",
+    "location": "Santiago, Chile · Universidad Mayor, 4th year",
+    "ctaProjects": "View projects",
+    "ctaCv": "Download CV",
+    "github": "Nicolás Reyes on GitHub (opens in a new tab)",
+    "linkedin": "Nicolás Reyes on LinkedIn (opens in a new tab)"
+  },
+  "footer": {
+    "made": "Built by Nicolás Reyes with HTML, Tailwind and JavaScript ·",
+    "code": "view source"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has moved.",
+    "home": "Back to home",
+    "projects": "View projects",
+    "metaTitle": "404 · Page not found · Nicolás Reyes"
+  },
+  "sections": {
+    "about": "About me",
+    "metrics": "Metrics",
+    "projects": "Projects",
+    "skills": "Skills",
+    "experience": "Experience and education",
+    "contact": "Contact"
+  },
+  "about": {
+    "lead": "Fourth-year Computer Science and Engineering student at Universidad Mayor (Chile).",
+    "paragraphs": [
+      "I build web applications end to end: I model the data, build the APIs, design the interfaces and deploy them to the cloud. My projects put the emphasis on security, automated testing and maintainable code.",
+      "I complement this with experience in customer service and operations in retail: I know how to work under pressure, as part of a team and with the people who use what I build in mind.",
+      "I use AI assistants such as Claude Code to move faster, but I review, test and understand every change before merging it."
+    ],
+    "pillars": [
+      {
+        "icon": "stack",
+        "title": "Full-stack, end to end",
+        "text": "Data model, REST API, interface and deployment. In Agro-Colab, a team project, I built the FastAPI backend (37 endpoints) and the JavaScript SPA."
+      },
+      {
+        "icon": "shield",
+        "title": "Security by design",
+        "text": "HMAC-SHA256 signed tokens, bcrypt, Row Level Security, strict CSP, rate limiting and Chilean data protection law (Ley 21.719) requirements from day one."
+      },
+      {
+        "icon": "check",
+        "title": "Testing and CI/CD",
+        "text": "Tests on every push with GitHub Actions: 290 in Agro-Colab, against SQLite and PostgreSQL, and 81 in PACS Web, with ~89% coverage."
+      }
+    ]
+  },
+  "metrics": [
+    { "value": "3", "label": "featured projects", "note": "with case studies" },
+    { "value": "370+", "label": "automated tests", "note": "290 Agro-Colab · 81 PACS Web" },
+    { "value": "~89%", "label": "test coverage", "note": "PACS Web" },
+    { "value": "4th", "label": "year of degree", "note": "Universidad Mayor" }
+  ],
+  "skills": {
+    "groups": [
+      { "name": "Languages", "items": ["Java", "Python", "JavaScript", "C++", "SQL"] },
+      {
+        "name": "Web and backend",
+        "items": [
+          "FastAPI",
+          "SQLAlchemy",
+          "Pydantic",
+          "REST APIs",
+          "Supabase",
+          "PostgreSQL",
+          "SQLite",
+          "Tailwind CSS",
+          "HTML5 / CSS3"
+        ]
+      },
+      {
+        "name": "Quality and DevOps",
+        "items": ["Git", "GitHub Actions", "CI/CD", "Vitest", "pytest", "ESLint"]
+      },
+      {
+        "name": "Infrastructure",
+        "items": ["Linux", "Nginx", "Networking", "Render", "GitHub Pages", "systemd services"]
+      },
+      {
+        "name": "Security",
+        "items": [
+          "HMAC-SHA256 tokens",
+          "bcrypt",
+          "Row Level Security",
+          "Content-Security-Policy",
+          "Rate limiting",
+          "Ley 21.719 (data protection)"
+        ]
+      },
+      {
+        "name": "Applied AI",
+        "items": ["Anthropic SDK / Claude", "Embeddings (sentence-transformers)"]
+      }
+    ],
+    "softTitle": "Soft skills",
+    "soft": [
+      "Teamwork",
+      "Problem solving",
+      "Working under pressure",
+      "Organization and process improvement"
+    ],
+    "languagesTitle": "Languages",
+    "languages": ["Spanish (native)", "English (intermediate, B1)"]
+  },
+  "experience": {
+    "workTitle": "Work experience",
+    "work": [
+      {
+        "role": "Customer Service Assistant",
+        "org": "Jumbo (Cencosud)",
+        "meta": "Part-time · Santiago",
+        "period": "Jul 2026 – present",
+        "current": true,
+        "bullets": [
+          "Day-to-day operations and task organization, focused on improving processes.",
+          "Support with inventory management.",
+          "Coordination with the team in a high-traffic store."
+        ],
+        "tags": ["User support", "Processes", "Teamwork"]
+      },
+      {
+        "role": "Barista",
+        "org": "Starbucks",
+        "meta": "Part-time · Santiago",
+        "period": "Sep 2025 – Feb 2026",
+        "current": false,
+        "bullets": [
+          "Personalized customer service in a fast-paced, demanding environment.",
+          "Teamwork and time management during peak hours."
+        ],
+        "tags": ["User support", "Working under pressure", "Time management"]
+      }
+    ],
+    "educationTitle": "Education",
+    "education": [
+      {
+        "role": "Computer Science and Engineering (Ingeniería Civil en Computación e Informática)",
+        "org": "Universidad Mayor",
+        "meta": "Fourth year · Santiago",
+        "period": "Mar 2023 – Nov 2028",
+        "current": true,
+        "bullets": [
+          "Applied courses: Software Development Architecture (Mobile and Web) and a Linux networking and security lab."
+        ],
+        "tags": []
+      }
+    ]
+  },
+  "contact": {
+    "intro": "I am looking for an internship or a Junior Developer or IT Support position. If you think I can contribute to your team, get in touch.",
+    "email": "nicolas.alejandro.reyeso@gmail.com",
+    "copy": "Copy email",
+    "copied": "Email copied!",
+    "copyError": "Could not copy. Select it and copy it manually.",
+    "formTitle": "Send me a message",
+    "name": "Name",
+    "emailLabel": "Your email",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "success": "Thank you! Your message was sent. I will reply by email.",
+    "error": "The message could not be sent. Please try again or email me directly."
+  },
+  "projects": {
+    "ui": {
+      "intro": "Three complete projects, with automated tests, CI and security by design. Each one has its own case study.",
+      "filterLabel": "Filter by technology",
+      "all": "All",
+      "filters": {
+        "python": "Python",
+        "javascript": "JavaScript",
+        "seguridad": "Security",
+        "ia": "AI",
+        "infraestructura": "Infrastructure"
+      },
+      "empty": "No projects match that filter.",
+      "caseStudy": "Read case study",
+      "demo": "Live demo",
+      "code": "Source code",
+      "otherTitle": "Other projects",
+      "featured": "Featured",
+      "back": "Back to projects",
+      "newTab": "(opens in a new tab)",
+      "sections": {
+        "problem": "The problem",
+        "solution": "The solution",
+        "role": "My role",
+        "architecture": "Architecture",
+        "decisions": "Technical decisions",
+        "security": "Security",
+        "testing": "Testing and CI",
+        "results": "Results and metrics",
+        "learned": "What I learned",
+        "next": "Next steps",
+        "stack": "Stack",
+        "gallery": "Screenshots"
+      },
+      "countLabel": "projects shown"
+    },
+    "items": {
+      "agro-colab": {
+        "title": "Agro-Colab",
+        "tagline": "Collaborative farming platform",
+        "type": "Team academic project · Universidad Mayor",
+        "period": "Sep 2026 – present",
+        "summary": "Connects consumers with small Chilean farmers through fruit-tree adoption and harvest boxes, with no middlemen. REST API in FastAPI, JavaScript SPA and 290 tests in CI.",
+        "imageAlt": "Agro-Colab home screen with the slogan “From the Chilean orchard straight to your table” and the login form",
+        "gallery": [
+          "Catalog of available trees with price and free slots",
+          "Buyer dashboard with their adopted trees",
+          "Farmer statistics: published trees, subscribers and income"
+        ],
+        "demoNote": "The backend runs on Render's free tier: the first load can take about 1 minute.",
+        "case": {
+          "problem": [
+            "Small farmers need capital before the season and end up selling their harvest to middlemen who keep a large share of the margin.",
+            "Project motto: “Fund the harvest, secure your supply”."
+          ],
+          "solution": [
+            "A web platform where consumers pay the farmer upfront and directly, in two ways: adopting a slot on a fruit tree or subscribing to a harvest box."
+          ],
+          "features": [
+            "Buyer: catalog with filters and live availability, cart, simulated payment where the server sets the price, adoption dashboard, address autocomplete with OpenStreetMap, email verification and password recovery.",
+            "Farmer: statistics and charts, publishing trees from a closed catalog of 12 species, and subscriber management.",
+            "Administrator: account search and management."
+          ],
+          "role": [
+            "Team of 3: Nicolás Reyes Orellana, Joaquín Alveal Santos and Matías González Paredes. Course INGT1003 Software Development Architecture (Mobile and Web).",
+            "I built the REST API (37 endpoints) and the JavaScript SPA, signed-token authentication and per-resource authorization.",
+            "I was also the team's Data Protection Officer (DPO): I brought the requirements of Chile's data protection law (Ley 21.719) into the design.",
+            "I used Claude Code as an assistant, reviewing and testing every change; AI use is declared in the project's README."
+          ],
+          "architecture": "Layered monolith. The static frontend is published on GitHub Pages and calls a FastAPI REST API deployed on Render, organized as routers → services → repositories. Architecture tests make CI fail if a layer bypasses another.",
+          "diagramAlt": "Diagram: the SPA on GitHub Pages calls the API on Render over HTTPS, which goes through routers, services and repositories down to PostgreSQL; the API sends email through Brevo and the SPA uses OpenStreetMap for addresses.",
+          "story": {
+            "title": "Mini-story: the race for the last slot",
+            "text": "If two people bought the last slot of a tree at the same time, both purchases could be approved: the code checked availability and then reserved, and the other purchase could slip in between those two steps. I fixed it by moving the guarantee into the database: the reservation is an atomic conditional UPDATE, backed by a unique index and a CHECK constraint. Now, of two simultaneous purchases of the last slot, only one is approved. Tests verify it."
+          },
+          "decisions": [
+            {
+              "title": "Layers with enforced rules",
+              "text": "Queries only in repositories, business rules only in services and HTTP only in routers. A test reads the code and fails if a layer is crossed."
+            },
+            {
+              "title": "The server sets the price",
+              "text": "The client never sends the amount: the simulated payment uses the price stored in the database."
+            },
+            {
+              "title": "SQLite locally, PostgreSQL in production",
+              "text": "Tests run against both databases in CI, so what works locally also works on Render."
+            }
+          ],
+          "security": [
+            "HMAC-SHA256 signed tokens, bcrypt-hashed passwords and per-resource authorization.",
+            "Persistent rate limiting by IP and by account.",
+            "Strict CSP with no inline JavaScript.",
+            "Security event logging with alerts (brute force, forged tokens, access to other users' data).",
+            "Data protection law (Ley 21.719) by design: consent model and data retention table."
+          ],
+          "testing": [
+            "290 pytest tests, run by GitHub Actions on every push against SQLite and PostgreSQL.",
+            "Architecture, HTTP contract, security and race condition tests."
+          ],
+          "metrics": [
+            { "value": "290", "label": "tests in CI" },
+            { "value": "37", "label": "REST endpoints" },
+            { "value": "190+", "label": "commits" },
+            { "value": "3", "label": "user roles" }
+          ],
+          "learned": [
+            "That checking before writing is not enough under concurrency: the guarantee has to live in the database.",
+            "To treat privacy as a design requirement, not as paperwork at the end."
+          ],
+          "next": []
+        },
+        "metaTitle": "Agro-Colab · Collaborative farming platform · Case study · Nicolás Reyes"
+      },
+      "segundo-cerebro": {
+        "title": "Segundo Cerebro",
+        "tagline": "AI-powered 3D idea graph",
+        "type": "Personal project",
+        "period": "Oct – Nov 2026",
+        "summary": "A 3D knowledge graph (“Second Brain”) that ingests videos, articles and PDFs, summarizes them with Claude and turns them into project ideas. Nodes are linked by semantic similarity, with no server of its own.",
+        "imageAlt": "Segundo Cerebro 3D graph in galaxy mode: ideas grouped by topic in colored nebulae",
+        "gallery": ["Default graph view: nodes linked by semantic similarity"],
+        "demoNote": "",
+        "case": {
+          "problem": [
+            "I consume a lot of videos, articles and technical documents, but what I learn ends up scattered and rarely turns into something concrete."
+          ],
+          "solution": [
+            "A 3D knowledge graph: I paste a YouTube link, a web page or a PDF, Claude summarizes it and suggests 2 or 3 project ideas, and each node is linked to the others by semantic similarity (embeddings), not by manual tags."
+          ],
+          "features": [
+            "Interactive 3D viewer (force-directed graph with bloom and zoom) that works on desktop and mobile.",
+            "Galaxy mode that groups ideas by topic, and a side list with accent-insensitive search.",
+            "Automatic ingestion from a link or PDF, with a live progress bar.",
+            "Each idea includes a description, MVP and technologies, and can become a phased development plan."
+          ],
+          "role": [
+            "Personal project: I designed and built everything, from ingestion and Python processing to the 3D viewer and automation.",
+            "I used Claude Code as a coding assistant, reviewing and testing every change."
+          ],
+          "architecture": "A 100% static site on GitHub Pages, with no server of its own. The repository works as the database (Markdown + YAML) and as the job queue (pendientes/). A GitHub Action processes web pages and PDFs; YouTube videos are processed by a local systemd service, because YouTube blocks transcript requests from the cloud. A build script computes the embeddings and publishes graph.json.",
+          "diagramAlt": "Diagram: the web app on GitHub Pages stores jobs in the repository's pendientes folder; a GitHub Action (web and PDF) and a local systemd service (videos) process them with Claude; the summaries go through embeddings and produce graph.json, which the web app reads.",
+          "story": null,
+          "decisions": [
+            {
+              "title": "Embeddings instead of tags",
+              "text": "Two ideas are linked if they mean something similar, even without shared words. I use a multilingual MiniLM model that runs on CPU."
+            },
+            {
+              "title": "Calibrated similarity threshold",
+              "text": "With short Spanish texts the median similarity is around 0.3, so the threshold was set to 0.45 instead of the usual 0.6."
+            },
+            {
+              "title": "Hybrid cloud/local processing",
+              "text": "Web pages and PDFs in GitHub Actions; videos in a local service. If the computer is off, videos wait in the queue."
+            },
+            {
+              "title": "Hybrid encryption for PDFs",
+              "text": "The repository is public, so PDFs are encrypted in the browser with RSA-OAEP + AES-256-GCM. Only the Action, with the private key in GitHub Secrets, can read them."
+            }
+          ],
+          "security": [
+            "No keys in the browser: writing to the repository requires a personal token.",
+            "74 Python dependencies pinned by hash and installed with --require-hashes.",
+            "JS libraries vendored in the repository and verified with SHA-256.",
+            "Pre-commit hook against secrets and force pushes to main blocked.",
+            "Daily AI usage limits (20 sources per day)."
+          ],
+          "testing": ["A GitHub Action rebuilds the graph automatically whenever sources change."],
+          "metrics": [
+            { "value": "71", "label": "commits" },
+            { "value": "74", "label": "hash-pinned dependencies" },
+            { "value": "0.45", "label": "similarity threshold" },
+            { "value": "0", "label": "servers of its own" }
+          ],
+          "learned": [
+            "That a Git repository can act as the database and job queue for a small project, without paying for servers.",
+            "To calibrate with real data instead of copying typical values, like the similarity threshold."
+          ],
+          "next": [
+            "Automatic merging of similar ideas.",
+            "A similarity threshold slider on the web.",
+            "Exporting a development plan as GitHub issues."
+          ]
+        },
+        "metaTitle": "Segundo Cerebro · AI-powered 3D idea graph · Case study · Nicolás Reyes"
+      },
+      "pacs-web": {
+        "title": "PACS Web",
+        "tagline": "Educational DICOM viewer",
+        "type": "Personal project",
+        "period": "Oct 2026 – present",
+        "summary": "A web platform to manage clinical cases and view DICOM medical images in the browser, built for health sciences students. Supabase with Row Level Security and 81 tests.",
+        "imageAlt": "PACS Web viewer showing a chest CT slice with the list of clinical cases on the left",
+        "gallery": [
+          "Sample brain CT with the bone window preset",
+          "Form to upload a new case, with DICOM file validation"
+        ],
+        "demoNote": "",
+        "case": {
+          "problem": [
+            "Health sciences students need to practice with real medical images, but hospital PACS systems are out of their reach."
+          ],
+          "solution": [
+            "A web application that reproduces the basic functions of a PACS: a list of clinical cases by modality (X-ray, CT, MRI) and pathology, and a DICOM viewer in the browser."
+          ],
+          "features": [
+            "Navigation through slice series with a slider, mouse wheel or keyboard.",
+            "Window/level adjustment with clinical presets in Hounsfield units (brain, lung, mediastinum, bone).",
+            "Zoom, panning and a DICOM metadata overlay in all four corners.",
+            "Case upload for teachers, with file validation before uploading."
+          ],
+          "role": [
+            "Personal project: I designed the architecture, data model and security policies, and built the application and its tests.",
+            "I used Claude Code as a coding assistant, reviewing and testing every change."
+          ],
+          "architecture": "Object-oriented design with dependency injection: PatientModel, DicomViewerEngine, SupabaseRepository and AppUIController, among other classes, are created in a single place (main.js). The backend is Supabase: PostgreSQL with Row Level Security, private storage and authentication.",
+          "diagramAlt": "Diagram: main.js creates AppUIController, which uses PatientModel, DicomViewerEngine (Cornerstone.js) and SupabaseRepository; the repository connects to Supabase: PostgreSQL with RLS, private Storage and Auth.",
+          "story": null,
+          "decisions": [
+            {
+              "title": "Security in the database, not the client",
+              "text": "Supabase's public key is visible in the code; what protects the data are PostgreSQL's RLS policies."
+            },
+            {
+              "title": "Private bucket with signed URLs",
+              "text": "Files have no permanent public URL: each view generates temporary URLs."
+            },
+            {
+              "title": "Dependency injection",
+              "text": "Every class can be replaced by a test double, so tests run without network or browser."
+            }
+          ],
+          "security": [
+            "Row Level Security: public read access, writes only for authenticated users.",
+            "File validation before upload (DICM signature and header), with detection of patient-identifying data.",
+            "Dynamic content inserted as text, never as HTML (no XSS)."
+          ],
+          "testing": [
+            "81 tests with Vitest and jsdom, with ~89% line coverage, run in CI with GitHub Actions.",
+            "They cover XSS, upload integrity, viewer race conditions and detection of identifying data."
+          ],
+          "metrics": [
+            { "value": "81", "label": "tests in CI" },
+            { "value": "~89%", "label": "line coverage" },
+            { "value": "4", "label": "Hounsfield unit presets" },
+            { "value": "6", "label": "single-responsibility classes" }
+          ],
+          "learned": [
+            "That dependency injection makes code easy to test.",
+            "To handle sensitive data: anonymization, private storage and permissions in the database."
+          ],
+          "next": [
+            "End-to-end tests with Playwright.",
+            "Migrating to Cornerstone3D and adding multiplanar reconstruction.",
+            "Measurement tools (distance, angle and mean density in Hounsfield units).",
+            "Quiz mode where students propose a diagnosis."
+          ]
+        },
+        "metaTitle": "PACS Web · Educational DICOM viewer · Case study · Nicolás Reyes"
+      },
+      "nginx": {
+        "title": "Web server with Nginx",
+        "period": "Sep 2026",
+        "type": "Personal project",
+        "summary": "Configured and deployed a local Nginx server to host web applications."
+      },
+      "linux-lab": {
+        "title": "Linux networking and security lab",
+        "period": "Mar – May 2026",
+        "type": "Universidad Mayor",
+        "summary": "Administered a Linux server, including network configuration and security measures."
+      },
+      "riego": {
+        "title": "Smart drip irrigation system",
+        "period": "Mar – Apr 2024",
+        "type": "Academic project",
+        "summary": "Developed and implemented an automated drip irrigation system."
+      }
+    }
+  },
+  "diagrams": {
+    "agro-colab": {
+      "0": "Browser · SPA",
+      "1": "JavaScript + Tailwind · GitHub Pages",
+      "2": "addresses",
+      "3": "HTTPS · signed token",
+      "4": "HTTP and validation",
+      "5": "business rules",
+      "6": "queries and transactions",
+      "7": "email",
+      "8": "SQLite locally · SQLAlchemy 2",
+      "9": "architecture tests: CI fails if a layer bypasses another"
+    },
+    "segundo-cerebro": {
+      "0": "3D viewer · 3d-force-graph + Three.js",
+      "1": "GitHub API · personal token",
+      "2": "Git repository",
+      "3": "pendientes/ (queue) · fuentes/ (Markdown + YAML)",
+      "4": "web pages and PDF",
+      "5": "systemd service",
+      "6": "videos (local)",
+      "7": "summary + ideas as structured JSON",
+      "8": "MiniLM embeddings · threshold 0.45"
+    },
+    "pacs-web": {
+      "0": "composition (injection)",
+      "1": "case list + viewer",
+      "2": "domain",
+      "3": "data + files",
+      "4": "private bucket",
+      "5": "sessions"
+    }
+  }
+}

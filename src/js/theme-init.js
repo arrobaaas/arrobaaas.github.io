@@ -18,6 +18,12 @@
     theme = prefersLight ? 'light' : 'dark';
   }
   document.documentElement.setAttribute('data-theme', theme);
+  // Idioma guardado (ES por defecto). El texto se traduce después, en main.js.
+  try {
+    if (localStorage.getItem('lang') === 'en') document.documentElement.lang = 'en';
+  } catch (_e) {
+    // Sin localStorage: se queda en español.
+  }
   // Marca que hay JavaScript: el CSS solo oculta lo animable si existe esta clase.
   document.documentElement.classList.add('js');
 })();

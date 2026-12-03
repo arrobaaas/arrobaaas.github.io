@@ -1,4 +1,51 @@
 {
+  "meta": {
+    "index": {
+      "title": "Nicolás Reyes Orellana · Backend & Infraestructura TI",
+      "description": "Portafolio de Nicolás Reyes Orellana, estudiante de Ingeniería Civil en Computación e Informática. Proyectos web completos, seguros y probados."
+    }
+  },
+  "skip": "Saltar al contenido",
+  "nav": {
+    "main": "Principal",
+    "mobile": "Principal (móvil)",
+    "about": "Sobre mí",
+    "projects": "Proyectos",
+    "skills": "Habilidades",
+    "experience": "Experiencia",
+    "contact": "Contacto",
+    "theme": "Modo oscuro",
+    "menu": "Abrir menú",
+    "langCode": "EN",
+    "langLabel": "Cambiar idioma a inglés"
+  },
+  "hero": {
+    "photoAlt": "Foto de Nicolás Reyes Orellana",
+    "available": "Disponible para práctica · Dev Junior · Soporte TI",
+    "title": "Estudiante de Ingeniería Civil en Computación e Informática · Backend & Infraestructura TI",
+    "value1": "Construyo software completo, ",
+    "secure": "seguro",
+    "and": " y ",
+    "tested": "probado",
+    "value2": ": de la base de datos al despliegue, no solo tutoriales.",
+    "tags": "tests automatizados · CI/CD · RLS · tokens firmados · CSP · Ley 21.719",
+    "location": "Santiago, Chile · Universidad Mayor, 4.º año",
+    "ctaProjects": "Ver proyectos",
+    "ctaCv": "Descargar CV",
+    "github": "GitHub de Nicolás Reyes (se abre en una pestaña nueva)",
+    "linkedin": "LinkedIn de Nicolás Reyes (se abre en una pestaña nueva)"
+  },
+  "footer": {
+    "made": "Hecho por Nicolás Reyes con HTML, Tailwind y JavaScript ·",
+    "code": "ver código"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "La página que buscas no existe o cambió de dirección.",
+    "home": "Volver al inicio",
+    "projects": "Ver proyectos",
+    "metaTitle": "404 · Página no encontrada · Nicolás Reyes"
+  },
   "sections": {
     "about": "Sobre mí",
     "metrics": "Métricas",
@@ -290,7 +337,8 @@
             "A tratar la privacidad como un requisito de diseño y no como un trámite al final."
           ],
           "next": []
-        }
+        },
+        "metaTitle": "Agro-Colab · Plataforma de agricultura colaborativa · Caso de estudio · Nicolás Reyes"
       },
       "segundo-cerebro": {
         "title": "Segundo Cerebro",
@@ -376,7 +424,8 @@
             "Control deslizante del umbral de similitud en la web.",
             "Exportar un plan de desarrollo como issues de GitHub."
           ]
-        }
+        },
+        "metaTitle": "Segundo Cerebro · Grafo 3D de ideas con IA · Caso de estudio · Nicolás Reyes"
       },
       "pacs-web": {
         "title": "PACS Web",
@@ -461,7 +510,8 @@
             "Herramientas de medición (distancia, ángulo y densidad media en unidades Hounsfield).",
             "Modo quiz para que el estudiante proponga un diagnóstico."
           ]
-        }
+        },
+        "metaTitle": "PACS Web · Visor DICOM educativo · Caso de estudio · Nicolás Reyes"
       },
       "nginx": {
         "title": "Servidor web con Nginx",
@@ -481,6 +531,39 @@
         "type": "Proyecto académico",
         "summary": "Desarrollo e implementación de un sistema de riego por goteo automatizado."
       }
+    }
+  },
+  "diagrams": {
+    "agro-colab": {
+      "0": "Navegador · SPA",
+      "1": "JavaScript + Tailwind · GitHub Pages",
+      "2": "direcciones",
+      "3": "HTTPS · token firmado",
+      "4": "HTTP y validación",
+      "5": "reglas de negocio",
+      "6": "consultas y transacciones",
+      "7": "correo",
+      "8": "SQLite en local · SQLAlchemy 2",
+      "9": "tests de arquitectura: el CI falla si una capa se salta a otra"
+    },
+    "segundo-cerebro": {
+      "0": "visor 3D · 3d-force-graph + Three.js",
+      "1": "API de GitHub · token personal",
+      "2": "Repositorio Git",
+      "3": "pendientes/ (cola) · fuentes/ (Markdown + YAML)",
+      "4": "páginas web y PDF",
+      "5": "Servicio systemd",
+      "6": "videos (en local)",
+      "7": "resumen + ideas en JSON estructurado",
+      "8": "embeddings MiniLM · umbral 0,45"
+    },
+    "pacs-web": {
+      "0": "composición (inyección)",
+      "1": "lista de casos + visor",
+      "2": "dominio",
+      "3": "datos + archivos",
+      "4": "bucket privado",
+      "5": "sesiones"
     }
   }
 }

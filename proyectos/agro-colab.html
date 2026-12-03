@@ -8,11 +8,12 @@
       content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; base-uri 'self'; form-action 'self' https://formspree.io; object-src 'none'"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>
+    <title data-i18n="projects.items.agro-colab.metaTitle">
       Agro-Colab · Plataforma de agricultura colaborativa · Caso de estudio · Nicolás Reyes
     </title>
     <meta
       name="description"
+      data-i18n-attrs="content:projects.items.agro-colab.summary"
       content="Conecta a consumidores con pequeños agricultores chilenos mediante la adopción de árboles frutales y canastas de cosecha, sin intermediarios. API REST en FastAPI, SPA en JavaScript y 290 tests en CI."
     />
     <meta name="theme-color" content="#0a0e14" />
@@ -35,6 +36,7 @@
     <!-- Enlace para saltar la navegación (teclado / lectores de pantalla). -->
     <a
       href="#contenido"
+      data-i18n="skip"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-on-accent"
       >Saltar al contenido</a
     >
@@ -47,39 +49,70 @@
         </a>
 
         <!-- Navegación de escritorio -->
-        <nav aria-label="Principal" class="hidden md:block">
+        <nav aria-label="Principal" data-i18n-attrs="aria-label:nav.main" class="hidden md:block">
           <ul class="flex items-center gap-6 text-sm text-muted">
             <li>
-              <a href="../index.html#sobre-mi" class="transition-colors hover:text-fg">Sobre mí</a>
+              <a
+                href="../index.html#sobre-mi"
+                data-i18n="nav.about"
+                class="transition-colors hover:text-fg"
+                >Sobre mí</a
+              >
             </li>
             <li>
-              <a href="../index.html#proyectos" class="transition-colors hover:text-fg"
+              <a
+                href="../index.html#proyectos"
+                data-i18n="nav.projects"
+                class="transition-colors hover:text-fg"
                 >Proyectos</a
               >
             </li>
             <li>
-              <a href="../index.html#habilidades" class="transition-colors hover:text-fg"
+              <a
+                href="../index.html#habilidades"
+                data-i18n="nav.skills"
+                class="transition-colors hover:text-fg"
                 >Habilidades</a
               >
             </li>
             <li>
-              <a href="../index.html#experiencia" class="transition-colors hover:text-fg"
+              <a
+                href="../index.html#experiencia"
+                data-i18n="nav.experience"
+                class="transition-colors hover:text-fg"
                 >Experiencia</a
               >
             </li>
             <li>
-              <a href="../index.html#contacto" class="transition-colors hover:text-fg">Contacto</a>
+              <a
+                href="../index.html#contacto"
+                data-i18n="nav.contact"
+                class="transition-colors hover:text-fg"
+                >Contacto</a
+              >
             </li>
           </ul>
         </nav>
 
         <div class="flex items-center gap-1">
+          <!-- Selector de idioma: muestra el idioma al que se cambia. -->
+          <button
+            type="button"
+            data-lang-toggle
+            data-i18n="nav.langCode"
+            data-i18n-attrs="aria-label:nav.langLabel"
+            aria-label="Cambiar idioma a inglés"
+            class="grid h-10 min-w-10 place-items-center rounded-lg px-2 font-mono text-xs font-semibold text-muted transition-colors hover:bg-surface hover:text-fg"
+          >
+            EN
+          </button>
           <!-- Toggle de tema: muestra el sol en modo oscuro y la luna en modo claro. -->
           <button
             type="button"
             data-theme-toggle
             aria-pressed="true"
             aria-label="Modo oscuro"
+            data-i18n-attrs="aria-label:nav.theme"
             class="grid size-10 place-items-center rounded-lg text-muted transition-colors hover:bg-surface hover:text-fg"
           >
             <svg
@@ -117,6 +150,7 @@
             aria-controls="menu-movil"
             aria-expanded="false"
             aria-label="Abrir menú"
+            data-i18n-attrs="aria-label:nav.menu"
             class="grid size-10 place-items-center rounded-lg text-muted transition-colors hover:bg-surface hover:text-fg md:hidden"
           >
             <svg
@@ -138,32 +172,48 @@
       <nav
         id="menu-movil"
         aria-label="Principal (móvil)"
+        data-i18n-attrs="aria-label:nav.mobile"
         class="border-t border-border md:hidden"
         hidden
       >
         <ul class="mx-auto flex max-w-6xl flex-col px-4 py-2 text-base">
           <li>
-            <a href="../index.html#sobre-mi" class="block rounded-lg px-2 py-3 hover:bg-surface"
+            <a
+              href="../index.html#sobre-mi"
+              data-i18n="nav.about"
+              class="block rounded-lg px-2 py-3 hover:bg-surface"
               >Sobre mí</a
             >
           </li>
           <li>
-            <a href="../index.html#proyectos" class="block rounded-lg px-2 py-3 hover:bg-surface"
+            <a
+              href="../index.html#proyectos"
+              data-i18n="nav.projects"
+              class="block rounded-lg px-2 py-3 hover:bg-surface"
               >Proyectos</a
             >
           </li>
           <li>
-            <a href="../index.html#habilidades" class="block rounded-lg px-2 py-3 hover:bg-surface"
+            <a
+              href="../index.html#habilidades"
+              data-i18n="nav.skills"
+              class="block rounded-lg px-2 py-3 hover:bg-surface"
               >Habilidades</a
             >
           </li>
           <li>
-            <a href="../index.html#experiencia" class="block rounded-lg px-2 py-3 hover:bg-surface"
+            <a
+              href="../index.html#experiencia"
+              data-i18n="nav.experience"
+              class="block rounded-lg px-2 py-3 hover:bg-surface"
               >Experiencia</a
             >
           </li>
           <li>
-            <a href="../index.html#contacto" class="block rounded-lg px-2 py-3 hover:bg-surface"
+            <a
+              href="../index.html#contacto"
+              data-i18n="nav.contact"
+              class="block rounded-lg px-2 py-3 hover:bg-surface"
               >Contacto</a
             >
           </li>
@@ -209,42 +259,108 @@
               </marker>
             </defs>
             <rect class="box box-accent" x="40" y="20" width="280" height="64" rx="8" />
-            <text x="180.0" y="49.0" text-anchor="middle" font-size="13">Navegador · SPA</text>
-            <text class="sub" x="180.0" y="66.0" text-anchor="middle">
+            <text
+              x="180.0"
+              y="49.0"
+              text-anchor="middle"
+              font-size="13"
+              data-i18n="diagrams.agro-colab.0"
+            >
+              Navegador · SPA
+            </text>
+            <text
+              class="sub"
+              x="180.0"
+              y="66.0"
+              text-anchor="middle"
+              data-i18n="diagrams.agro-colab.1"
+            >
               JavaScript + Tailwind · GitHub Pages
             </text>
             <rect class="box" x="340" y="20" width="120" height="64" rx="8" />
             <text x="400.0" y="49.0" text-anchor="middle" font-size="13">OpenStreetMap</text>
-            <text class="sub" x="400.0" y="66.0" text-anchor="middle">direcciones</text>
+            <text
+              class="sub"
+              x="400.0"
+              y="66.0"
+              text-anchor="middle"
+              data-i18n="diagrams.agro-colab.2"
+            >
+              direcciones
+            </text>
             <path class="edge" d="M320 52H336" />
             <path class="edge" d="M180 84V128" />
-            <text class="sub" x="190" y="112" text-anchor="start">HTTPS · token firmado</text>
+            <text class="sub" x="190" y="112" text-anchor="start" data-i18n="diagrams.agro-colab.3">
+              HTTPS · token firmado
+            </text>
             <rect class="group" x="20" y="134" width="320" height="290" rx="12" />
             <text class="label" x="36" y="156">API REST · FastAPI · Render</text>
             <rect class="box" x="60" y="172" width="240" height="52" rx="8" />
             <text x="180.0" y="195.0" text-anchor="middle" font-size="13">routers/</text>
-            <text class="sub" x="180.0" y="212.0" text-anchor="middle">HTTP y validación</text>
+            <text
+              class="sub"
+              x="180.0"
+              y="212.0"
+              text-anchor="middle"
+              data-i18n="diagrams.agro-colab.4"
+            >
+              HTTP y validación
+            </text>
             <path class="edge" d="M180 224V246" />
             <rect class="box" x="60" y="250" width="240" height="52" rx="8" />
             <text x="180.0" y="273.0" text-anchor="middle" font-size="13">services/</text>
-            <text class="sub" x="180.0" y="290.0" text-anchor="middle">reglas de negocio</text>
+            <text
+              class="sub"
+              x="180.0"
+              y="290.0"
+              text-anchor="middle"
+              data-i18n="diagrams.agro-colab.5"
+            >
+              reglas de negocio
+            </text>
             <path class="edge" d="M180 302V324" />
             <rect class="box" x="60" y="328" width="240" height="52" rx="8" />
             <text x="180.0" y="351.0" text-anchor="middle" font-size="13">repositories/</text>
-            <text class="sub" x="180.0" y="368.0" text-anchor="middle">
+            <text
+              class="sub"
+              x="180.0"
+              y="368.0"
+              text-anchor="middle"
+              data-i18n="diagrams.agro-colab.6"
+            >
               consultas y transacciones
             </text>
             <rect class="box" x="360" y="250" width="100" height="52" rx="8" />
             <text x="410.0" y="273.0" text-anchor="middle" font-size="13">Brevo</text>
-            <text class="sub" x="410.0" y="290.0" text-anchor="middle">correo</text>
+            <text
+              class="sub"
+              x="410.0"
+              y="290.0"
+              text-anchor="middle"
+              data-i18n="diagrams.agro-colab.7"
+            >
+              correo
+            </text>
             <path class="edge" d="M300 276H356" />
             <path class="edge" d="M180 380V446" />
             <rect class="box box-accent" x="60" y="450" width="240" height="60" rx="8" />
             <text x="180.0" y="477.0" text-anchor="middle" font-size="13">PostgreSQL</text>
-            <text class="sub" x="180.0" y="494.0" text-anchor="middle">
+            <text
+              class="sub"
+              x="180.0"
+              y="494.0"
+              text-anchor="middle"
+              data-i18n="diagrams.agro-colab.8"
+            >
               SQLite en local · SQLAlchemy 2
             </text>
-            <text class="sub" x="240" y="545" text-anchor="middle">
+            <text
+              class="sub"
+              x="240"
+              y="545"
+              text-anchor="middle"
+              data-i18n="diagrams.agro-colab.9"
+            >
               tests de arquitectura: el CI falla si una capa se salta a otra
             </text>
           </svg>
@@ -259,12 +375,15 @@
       >
         <p>© <span data-year>2026</span> Nicolás Reyes Orellana</p>
         <p>
-          Hecho por Nicolás Reyes con HTML, Tailwind y JavaScript ·
+          <span data-i18n="footer.made"
+            >Hecho por Nicolás Reyes con HTML, Tailwind y JavaScript ·</span
+          >
           <a
             href="https://github.com/arrobaaas/arrobaaas.github.io"
             target="_blank"
             rel="noopener noreferrer"
             class="underline decoration-border underline-offset-4 hover:text-fg hover:decoration-accent"
+            data-i18n="footer.code"
             >ver código</a
           >
         </p>
