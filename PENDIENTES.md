@@ -6,7 +6,7 @@ Datos o decisiones que faltan. Cada uno tiene su `TODO` en el código cuando cor
 
 - [x] Paleta elegida: **B · Cian ingeniería**.
 - [ ] Formulario: **Formspree** (elegido). Falta crear el formulario en formspree.io y pasar su ID (`https://formspree.io/f/XXXXXXX`).
-- [ ] Foto: la de LinkedIn. Falta guardarla en el equipo (ej. `~/Descargas/foto.jpg`) para convertirla a WebP.
+- [x] Foto de LinkedIn agregada (`assets/img/nicolas-reyes-*.webp`, sin metadatos).
 
 ## Datos por confirmar
 

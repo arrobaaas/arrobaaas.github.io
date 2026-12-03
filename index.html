@@ -162,14 +162,20 @@
         <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 md:py-32">
           <div class="max-w-2xl">
             <div class="flex items-center gap-4">
-              <!-- TODO: reemplazar las iniciales por la foto de LinkedIn
-                   (assets/img/nicolas-reyes.webp, 160x160, con alt="Foto de Nicolás Reyes Orellana"). -->
-              <div
-                class="grid size-16 shrink-0 place-items-center rounded-full border-2 border-accent bg-surface font-mono text-lg font-semibold text-accent sm:size-20"
-                aria-hidden="true"
-              >
-                NR
-              </div>
+              <!-- Foto de perfil: está sobre el pliegue, así que NO lleva loading="lazy". -->
+              <img
+                src="assets/img/nicolas-reyes-160.webp"
+                srcset="
+                  assets/img/nicolas-reyes-160.webp 160w,
+                  assets/img/nicolas-reyes-320.webp 320w
+                "
+                sizes="(min-width: 640px) 96px, 80px"
+                width="160"
+                height="160"
+                alt="Foto de Nicolás Reyes Orellana"
+                fetchpriority="high"
+                class="size-20 shrink-0 rounded-full border-2 border-accent bg-surface object-cover sm:size-24"
+              />
               <p
                 class="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-3 py-1 text-xs font-medium sm:text-sm"
               >
