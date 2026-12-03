@@ -432,10 +432,7 @@
         "period": "Oct 2026 – present",
         "summary": "A web platform to manage clinical cases and view DICOM medical images in the browser, built for health sciences students. Supabase with Row Level Security and 81 tests.",
         "imageAlt": "PACS Web viewer showing a chest CT slice with the list of clinical cases on the left",
-        "gallery": [
-          "Sample brain CT with the bone window preset",
-          "Form to upload a new case, with DICOM file validation"
-        ],
+        "gallery": ["Form to upload a new case, with DICOM file validation"],
         "demoNote": "",
         "case": {
           "problem": [

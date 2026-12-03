@@ -434,10 +434,7 @@
         "period": "oct. 2026 – actualidad",
         "summary": "Plataforma web para gestionar casos clínicos y ver imágenes médicas DICOM en el navegador, pensada para estudiantes de ciencias de la salud. Supabase con Row Level Security y 81 tests.",
         "imageAlt": "Visor de PACS Web mostrando un corte de TAC de tórax con la lista de casos clínicos a la izquierda",
-        "gallery": [
-          "TAC de cerebro de muestra con el preset de ventana de hueso",
-          "Formulario para subir un caso nuevo, con validación del archivo DICOM"
-        ],
+        "gallery": ["Formulario para subir un caso nuevo, con validación del archivo DICOM"],
         "demoNote": "",
         "case": {
           "problem": [

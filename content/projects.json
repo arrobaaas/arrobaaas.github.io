@@ -9,9 +9,18 @@
       "image": "assets/img/proyectos/agro-colab-portada",
       "imageSize": [1200, 750],
       "gallery": [
-        { "src": "assets/img/proyectos/agro-colab-catalogo", "size": [1200, 750] },
-        { "src": "assets/img/proyectos/agro-colab-panel", "size": [1200, 750] },
-        { "src": "assets/img/proyectos/agro-colab-graficos", "size": [1200, 750] }
+        {
+          "src": "assets/img/proyectos/agro-colab-catalogo",
+          "size": [1200, 750]
+        },
+        {
+          "src": "assets/img/proyectos/agro-colab-panel",
+          "size": [1200, 750]
+        },
+        {
+          "src": "assets/img/proyectos/agro-colab-graficos",
+          "size": [1200, 750]
+        }
       ],
       "stack": [
         "Python 3.12",
@@ -36,7 +45,12 @@
       "repo": "https://github.com/arrobaaas/segundo-cerebro",
       "image": "assets/img/proyectos/segundo-cerebro-galaxias",
       "imageSize": [1200, 675],
-      "gallery": [{ "src": "assets/img/proyectos/segundo-cerebro-grafo", "size": [1200, 675] }],
+      "gallery": [
+        {
+          "src": "assets/img/proyectos/segundo-cerebro-grafo",
+          "size": [1200, 675]
+        }
+      ],
       "stack": [
         "JavaScript (ES modules)",
         "3d-force-graph",
@@ -60,8 +74,10 @@
       "image": "assets/img/proyectos/pacs-web-serie",
       "imageSize": [1200, 678],
       "gallery": [
-        { "src": "assets/img/proyectos/pacs-web-cerebro", "size": [1200, 678] },
-        { "src": "assets/img/proyectos/pacs-web-subida", "size": [1200, 678] }
+        {
+          "src": "assets/img/proyectos/pacs-web-subida",
+          "size": [1200, 678]
+        }
       ],
       "stack": [
         "JavaScript ES6+",
@@ -76,12 +92,20 @@
     }
   ],
   "secondary": [
-    { "id": "nginx", "stack": ["Linux", "Nginx"], "filters": ["infraestructura"] },
+    {
+      "id": "nginx",
+      "stack": ["Linux", "Nginx"],
+      "filters": ["infraestructura"]
+    },
     {
       "id": "linux-lab",
       "stack": ["Linux", "Redes", "Seguridad"],
       "filters": ["infraestructura", "seguridad"]
     },
-    { "id": "riego", "stack": [], "filters": [] }
+    {
+      "id": "riego",
+      "stack": [],
+      "filters": []
+    }
   ]
 }
